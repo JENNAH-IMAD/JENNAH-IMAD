@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<a href="https://im-fix.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/header-dark.svg"><img src="./cards/header-light.svg" width="100%" alt="Imad Jennah, Full Stack Software Engineer, Casablanca, Morocco"></picture></a>
+<a href="https://im-fix.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/header-dark.svg"><img src="./cards/header-light.svg" width="100%" alt="Imad Jennah, AI Full Stack Software Engineer, Casablanca, Morocco"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/about-dark.svg"><img src="./cards/about-light.svg" width="100%" alt="git log: about me"></picture>
 

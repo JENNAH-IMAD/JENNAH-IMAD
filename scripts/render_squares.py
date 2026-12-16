@@ -24,7 +24,6 @@ import io
 import json
 import math
 import os
-import random
 import re
 from html import escape
 from pathlib import Path
@@ -266,8 +265,6 @@ def header(stats: dict, sample: bool, days: list[dict]) -> None:
     lines = [s.upper() for s in CONFIG["name_lines"]]
     cols = max(len(s) for s in lines) * 6 + 1
     rows = len(lines) * 8 + 1
-    rng = random.Random(CONFIG["username"])
-    noise = [[rng.choice([0, 0, 0, 0, 1, 1]) for _ in range(cols)] for _ in range(rows)]
     lit = set()
     for li, word in enumerate(lines):
         for ci, ch in enumerate(word):
@@ -293,7 +290,7 @@ def header(stats: dict, sample: bool, days: list[dict]) -> None:
                    f'<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
                    f'<stop offset=".5" stop-color="#fff" stop-opacity="{.4 if theme == "dark" else .55}"/>'
                    f'<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-                   f'<clipPath id="nm"><rect x="{nx}" y="{ny}" width="{cols*step_n:.1f}" height="{rows*step_n:.1f}"/></clipPath></defs>')
+                   f'</defs>')
         out.append(f'<rect x="{lx}" y="{ly}" width="{40*step}" height="{40*step}" fill="url(#pg)"/>')
         out.append(f'<circle class="rg" cx="{lx + c}" cy="{ly + c}" r="{c - 6}" fill="none" stroke="{t["accent"]}" stroke-width="3"/>')
         disc = {1: t["sq"][1], 2: t["sq"][1], 3: t["sq"][2]} if theme == "dark" else {1: t["sq"][1], 2: t["sq"][1], 3: t["sq"][2]}
@@ -320,15 +317,11 @@ def header(stats: dict, sample: bool, days: list[dict]) -> None:
         out.append(f'<g clip-path="url(#lg)"><rect class="sh" style="animation-delay:2.6s" x="{lx}" y="{ly - 20}" '
                    f'width="110" height="{40*step+40}" fill="url(#gl)" transform="translate(-300 0)"/></g>')
         # name on a contribution graph
+        # the name is fixed: no random squares behind it and no animation, so it always reads clearly
         for r in range(rows):
             for cc in range(cols):
-                lvl = noise[r][cc] if (r, cc) not in lit else 1
-                out.append(sq(nx + cc * step_n, ny + r * step_n, cell_n, t["sq"][lvl], cls=None, r=2))
-        for (r, cc) in sorted(lit, key=lambda rc: rc[1]):
-            fill = t["sq"][4] if (r + cc) % 4 else t["sq"][3]
-            out.append(sq(nx + cc * step_n, ny + r * step_n, cell_n, fill, delay=1.4 + cc * 0.05, r=2))
-        out.append(f'<g clip-path="url(#nm)"><rect class="sh" style="animation-delay:3.6s" x="{nx}" y="{ny-20}" '
-                   f'width="120" height="{rows*step_n+40:.0f}" fill="url(#gl)" transform="translate(-300 0)"/></g>')
+                fill = t["sq"][4] if (r, cc) in lit else t["sq"][0]
+                out.append(sq(nx + cc * step_n, ny + r * step_n, cell_n, fill, cls=None, r=2))
         ty = ny + rows * step_n + 40
         out.append(f'<g class="sl" {d(3.2)}>{text(nx, ty, CONFIG["role"], t, 24, weight=700)}</g>')
         out.append(f'<g class="sl" {d(3.4)}>{text(nx, ty + 30, CONFIG["location"], t, 15, t["muted"])}</g>')
