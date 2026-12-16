@@ -1,36 +1,187 @@
 {
   "username": "JENNAH-IMAD",
-  "name_lines": ["IMAD", "JENNAH"],
+  "name_lines": [
+    "IMAD",
+    "JENNAH"
+  ],
   "role": "Full Stack Software Engineer",
   "location": "Casablanca, Morocco",
   "accent": "red",
   "about": [
-    {"message": "open to Full Stack & DevOps opportunities", "when": "now"},
-    {"message": "exploring cloud and applied AI", "when": "learning"},
-    {"message": "shipped Alias Convert PDF (OCR to Sage)", "when": "project"},
-    {"message": "computer engineering (MIAGE) at EMSI", "when": "studies"}
+    {
+      "message": "open to Full Stack & DevOps opportunities",
+      "when": "now"
+    },
+    {
+      "message": "exploring cloud and applied AI",
+      "when": "learning"
+    },
+    {
+      "message": "shipped Alias Convert PDF (OCR to Sage)",
+      "when": "project"
+    },
+    {
+      "message": "computer engineering (MIAGE) at EMSI",
+      "when": "studies"
+    }
   ],
   "stack": [
-    ["React", "react"], ["Angular", "angular"], ["Next.js", "nextdotjs"], ["TypeScript", "typescript"],
-    ["Tailwind", "tailwindcss"], ["Spring Boot", "springboot"], ["ASP.NET", "dotnet"], ["Node.js", "nodedotjs"],
-    ["Python", "python"], ["PostgreSQL", "postgresql"], ["MySQL", "mysql"], ["SQL Server", "code"],
-    ["Docker", "docker"], ["Actions", "githubactions"], ["Linux", "linux"], ["Git", "git"]
+    [
+      "React",
+      "react"
+    ],
+    [
+      "Angular",
+      "angular"
+    ],
+    [
+      "Next.js",
+      "nextdotjs"
+    ],
+    [
+      "TypeScript",
+      "typescript"
+    ],
+    [
+      "Tailwind",
+      "tailwindcss"
+    ],
+    [
+      "Spring Boot",
+      "springboot"
+    ],
+    [
+      "ASP.NET",
+      "dotnet"
+    ],
+    [
+      "Node.js",
+      "nodedotjs"
+    ],
+    [
+      "Python",
+      "python"
+    ],
+    [
+      "PostgreSQL",
+      "postgresql"
+    ],
+    [
+      "MySQL",
+      "mysql"
+    ],
+    [
+      "SQL Server",
+      "code"
+    ],
+    [
+      "Docker",
+      "docker"
+    ],
+    [
+      "Actions",
+      "githubactions"
+    ],
+    [
+      "Linux",
+      "linux"
+    ],
+    [
+      "Git",
+      "git"
+    ]
   ],
   "worlds": [
-    {"file": "build", "label": "Build", "num": "repos", "word": "repos", "blurb": "Full stack apps and developer tools."},
-    {"file": "automate", "label": "Automate", "num": "3", "word": "pillars", "blurb": "Docker, CI/CD and Linux."},
-    {"file": "explore", "label": "Explore", "num": "2", "word": "worlds", "blurb": "Software engineering and applied AI."}
+    {
+      "file": "build",
+      "label": "Build",
+      "num": "repos",
+      "word": "repos",
+      "blurb": "Full stack apps and developer tools."
+    },
+    {
+      "file": "automate",
+      "label": "Automate",
+      "num": "3",
+      "word": "pillars",
+      "blurb": "Docker, CI/CD and Linux."
+    },
+    {
+      "file": "explore",
+      "label": "Explore",
+      "num": "2",
+      "word": "worlds",
+      "blurb": "Software engineering and applied AI."
+    }
   ],
+  "project_count": 4,
+  "hide_repos": [],
   "projects": [
-    {"slug": "alias", "name": "Alias Convert PDF", "repo": "Alias-convertpdf", "description": "Bank statement conversion with OCR and Sage exports.", "tags": ["PaddleOCR", "Docker"]},
-    {"slug": "teamtalk", "name": "TeamTalk", "repo": "Team-Talk", "description": "Full-stack team communication platform.", "tags": ["Full stack", "Realtime"]},
-    {"slug": "equipment", "name": "Equipment Requests", "repo": "Application-web-de-gestion-des-demandes-des-equipements", "description": "IT equipment requests and approval workflows.", "tags": ["Spring Boot", "React"]},
-    {"slug": "meeting", "name": "Meeting Planner", "repo": "Meeting-Planner", "description": "Meeting room booking and availability.", "tags": ["ASP.NET", "React"]}
+    {
+      "slug": "alias",
+      "name": "Alias Convert PDF",
+      "repo": "Alias-convertpdf",
+      "description": "Bank statement conversion with OCR and Sage exports.",
+      "tags": [
+        "PaddleOCR",
+        "Docker"
+      ]
+    },
+    {
+      "slug": "teamtalk",
+      "name": "TeamTalk",
+      "repo": "Team-Talk",
+      "description": "Full-stack team communication platform.",
+      "tags": [
+        "Full stack",
+        "Realtime"
+      ]
+    },
+    {
+      "slug": "equipment",
+      "name": "Equipment Requests",
+      "repo": "Application-web-de-gestion-des-demandes-des-equipements",
+      "description": "IT equipment requests and approval workflows.",
+      "tags": [
+        "Spring Boot",
+        "React"
+      ]
+    },
+    {
+      "slug": "meeting",
+      "name": "Meeting Planner",
+      "repo": "Meeting-Planner",
+      "description": "Meeting room booking and availability.",
+      "tags": [
+        "ASP.NET",
+        "React"
+      ]
+    }
   ],
   "links": [
-    {"slug": "portfolio", "label": "Portfolio", "url": "https://im-fix.vercel.app/", "icon": "globe"},
-    {"slug": "github", "label": "GitHub", "url": "https://github.com/JENNAH-IMAD?tab=repositories", "icon": "github"},
-    {"slug": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/imad-jennah/", "icon": "linkedin"},
-    {"slug": "email", "label": "Email", "url": "mailto:imad.jennah.pro@gmail.com", "icon": "mail"}
+    {
+      "slug": "portfolio",
+      "label": "Portfolio",
+      "url": "https://im-fix.vercel.app/",
+      "icon": "globe"
+    },
+    {
+      "slug": "github",
+      "label": "GitHub",
+      "url": "https://github.com/JENNAH-IMAD?tab=repositories",
+      "icon": "github"
+    },
+    {
+      "slug": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/imad-jennah/",
+      "icon": "linkedin"
+    },
+    {
+      "slug": "email",
+      "label": "Email",
+      "url": "mailto:imad.jennah.pro@gmail.com",
+      "icon": "mail"
+    }
   ]
 }
