@@ -83,6 +83,12 @@ CSS = f"""
 @keyframes nudge{{0%,100%{{transform:none}}50%{{transform:translate(3px,-3px)}}}}
 @keyframes roll{{from{{transform:translateY(60px)}}to{{transform:none}}}}
 @keyframes blink{{0%,100%{{opacity:1}}50%{{opacity:.2}}}}
+@keyframes nameA{{0%,42%{{opacity:1}}48%,94%{{opacity:0}}100%{{opacity:1}}}}
+@keyframes nameB{{0%,44%{{opacity:0}}50%,92%{{opacity:1}}98%,100%{{opacity:0}}}}
+@keyframes caret{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
+@keyframes type{{0%{{transform:scaleX(1)}}12%,86%{{transform:scaleX(0)}}92%,100%{{transform:scaleX(1)}}}}
+@keyframes wave{{0%,100%{{transform:none}}50%{{transform:translateY(-5px)}}}}
+@keyframes halo{{0%{{opacity:.8;transform:scale(1)}}100%{{opacity:0;transform:scale(1.6)}}}}
 .q{{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop {CYCLE}s cubic-bezier(.2,.8,.2,1) infinite both}}
 .o{{opacity:0;animation:fadec {CYCLE}s ease-out infinite both}}
 .dr{{opacity:0;transform-box:fill-box;animation:drop {CYCLE}s cubic-bezier(.2,.8,.2,1) infinite both}}
@@ -97,9 +103,15 @@ CSS = f"""
 .n{{transform-box:fill-box;animation:nudge 1.8s ease-in-out infinite}}
 .ro{{transform-box:fill-box;animation:roll .8s cubic-bezier(.15,.8,.2,1) both}}
 .live{{animation:blink 1.6s ease-in-out infinite}}
-@media (prefers-reduced-motion: reduce){{.q,.o,.dr,.fl,.sl,.br,.code-turn,.ti,.ai,.n,.ro,.live{{animation:none!important;opacity:1!important;transform:none!important}}.sh,.rg,.cu{{display:none}}.cf{{opacity:1!important}}}}
+.na{{animation:nameA 12s ease-in-out infinite both}}
+.nb{{opacity:0;animation:nameB 12s ease-in-out infinite both}}
+.ca{{animation:caret 1s steps(1) infinite}}
+.ty{{transform-box:fill-box;transform-origin:right;animation:type {CYCLE}s steps(18) infinite both}}
+.wv{{transform-box:fill-box;animation:wave 2.4s ease-in-out infinite}}
+.ha{{transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}}
+@media (prefers-reduced-motion: reduce){{.q,.o,.dr,.fl,.sl,.br,.code-turn,.ti,.ai,.n,.ro,.live,.na,.wv{{animation:none!important;opacity:1!important;transform:none!important}}.sh,.rg,.cu,.nb,.ty,.ha{{display:none}}.cf{{opacity:1!important}}.ca{{animation:none}}}}
 """
-STATIC_CSS = ".q,.o,.dr,.fl,.sl,.br,.code-turn,.ti,.ai,.n,.ro,.live{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg,.cu{display:none}.cf{opacity:1!important}"
+STATIC_CSS = ".q,.o,.dr,.fl,.sl,.br,.code-turn,.ti,.ai,.n,.ro,.live,.na,.wv,.ca{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg,.cu,.nb,.ty,.ha{display:none}.cf{opacity:1!important}"
 
 
 def d(seconds: float) -> str:
@@ -151,6 +163,7 @@ def icon(name: str, x: float, y: float, size: float, color: str) -> str:
         "code": "M8 6 2 12l6 6M16 6l6 6-6 6",
         "globe": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10",
         "mail": "M3 5h18v14H3zM3 6l9 7 9-7",
+        "doc": "M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8",
         "linkedin": "M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1M7.5 10v7M7.5 7v.01M11.5 17v-7M11.5 13a3 3 0 0 1 6 0v4",
     }[name]
     return (f'<path transform="translate({x:.1f} {y:.1f}) scale({s:.3f})" d="{lines}" fill="none" stroke="{color}" '
@@ -226,6 +239,9 @@ FONT5x7 = {
     "X": ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
     "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
     "Z": ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
+    "m": ["00000", "00000", "11010", "10101", "10101", "10101", "10101"],
+    "i": ["00100", "00000", "01100", "00100", "00100", "00100", "01110"],
+    "x": ["00000", "00000", "10001", "01010", "00100", "01010", "10001"],
     " ": ["00000"] * 7,
 }
 
@@ -265,13 +281,22 @@ def header(stats: dict, sample: bool, days: list[dict]) -> None:
     lines = [s.upper() for s in CONFIG["name_lines"]]
     cols = max(len(s) for s in lines) * 6 + 1
     rows = len(lines) * 8 + 1
-    lit = set()
-    for li, word in enumerate(lines):
-        for ci, ch in enumerate(word):
-            for r, bits in enumerate(FONT5x7.get(ch, FONT5x7[" "])):
-                for c, b in enumerate(bits):
-                    if b == "1":
-                        lit.add((1 + li * 8 + r, 1 + ci * 6 + c))
+
+    def pixels(words: list[str], top: int) -> set:
+        out = set()
+        for li, word in enumerate(words):
+            left = 1 + (cols - 1 - len(word) * 6) // 2 if len(words) == 1 else 1
+            for ci, ch in enumerate(word):
+                glyph = FONT5x7.get(ch) or FONT5x7.get(ch.upper()) or FONT5x7[" "]
+                for r, bits in enumerate(glyph):
+                    for c, b in enumerate(bits):
+                        if b == "1":
+                            out.add((top + li * 8 + r, left + ci * 6 + c))
+        return out
+
+    lit = pixels(lines, 1)
+    brand = CONFIG.get("brand")
+    lit_b = pixels([brand], (rows - 7) // 2) if brand else set()
     nx, ny = 440, 36
     step_n = min((w - nx - 40) / cols, 236 / rows)
     cell_n = step_n * 0.82
@@ -317,11 +342,23 @@ def header(stats: dict, sample: bool, days: list[dict]) -> None:
         out.append(f'<g clip-path="url(#lg)"><rect class="sh" style="animation-delay:2.6s" x="{lx}" y="{ly - 20}" '
                    f'width="110" height="{40*step+40}" fill="url(#gl)" transform="translate(-300 0)"/></g>')
         # name on a contribution graph
-        # the name is fixed: no random squares behind it and no animation, so it always reads clearly
-        for r in range(rows):
-            for cc in range(cols):
-                fill = t["sq"][4] if (r, cc) in lit else t["sq"][0]
-                out.append(sq(nx + cc * step_n, ny + r * step_n, cell_n, fill, cls=None, r=2))
+        # the name stays crisp on plain squares; it alternates with the brand name in a column wave
+        out.append(f'<defs><pattern id="ng" x="{nx}" y="{ny}" width="{step_n:.3f}" height="{step_n:.3f}" patternUnits="userSpaceOnUse">'
+                   f'<rect width="{cell_n:.2f}" height="{cell_n:.2f}" rx="2" fill="{t["sq"][0]}"/></pattern></defs>'
+                   f'<rect x="{nx}" y="{ny}" width="{cols*step_n:.1f}" height="{rows*step_n:.1f}" fill="url(#ng)"/>')
+        for cls, cells in (("na", lit), ("nb", lit_b)):
+            if not cells:
+                continue
+            by_col: dict[int, list[str]] = {}
+            for (r, cc) in cells:
+                by_col.setdefault(cc, []).append(sq(nx + cc * step_n, ny + r * step_n, cell_n, t["sq"][4], cls=None, r=2))
+            for cc, group in sorted(by_col.items()):
+                extra = f' {d(cc * 0.03)}' if lit_b else ""
+                out.append(f'<g class="{cls if lit_b else ""}"{extra}>{"".join(group)}</g>')
+        if lit_b:
+            out.append(f'<g clip-path="url(#nmc)"><rect class="sh" style="animation-delay:5.2s" x="{nx}" y="{ny-20}" width="120" '
+                       f'height="{rows*step_n+40:.0f}" fill="url(#gl)" transform="translate(-300 0)"/></g>'
+                       f'<defs><clipPath id="nmc"><rect x="{nx}" y="{ny}" width="{cols*step_n:.1f}" height="{rows*step_n:.1f}"/></clipPath></defs>')
         ty = ny + rows * step_n + 40
         out.append(f'<g class="sl" {d(3.2)}>{text(nx, ty, CONFIG["role"], t, 24, weight=700)}</g>')
         out.append(f'<g class="sl" {d(3.4)}>{text(nx, ty + 30, CONFIG["location"], t, 15, t["muted"])}</g>')
@@ -334,6 +371,12 @@ def header(stats: dict, sample: bool, days: list[dict]) -> None:
             out.append(f'<g class="q" {d(3.6 + k * 0.15)}><rect x="{x}" y="{ty + 44}" width="{tw:.0f}" height="26" rx="6" fill="{t["panel"]}"/>'
                        + text(x + tw / 2, ty + 62, item, t, 13, anchor="middle") + '</g>')
             x += tw + 8
+        if CONFIG.get("open_to_work"):
+            bx, by = w - 196, 26
+            out.append(f'<g class="q" {d(3.9)}><rect x="{bx}" y="{by}" width="166" height="32" rx="16" fill="{t["panel"]}" stroke="{t["accent"]}"/>'
+                       f'<circle class="ha" cx="{bx + 20}" cy="{by + 16}" r="6" fill="{t["accent"]}"/>'
+                       f'<circle cx="{bx + 20}" cy="{by + 16}" r="5" fill="{t["accent"]}"/>'
+                       + text(bx + 36, by + 21, "Open to work", t, 13, weight=700) + '</g>')
         if sample:
             out.append(sample_label(w, h, t))
         return "".join(out)
@@ -347,7 +390,10 @@ def about() -> None:
     w, h = FULL, 96 + len(items) * 44
 
     def draw(t, theme):
-        out = [text(36, 48, "$ git log --graph", t, 15, t["muted"])]
+        cmd = "$ git log --graph"
+        out = [text(36, 48, cmd, t, 15, t["muted"]),
+               f'<rect class="ty" x="36" y="32" width="{len(cmd) * 9.1:.0f}" height="22" fill="{t["bg"]}"/>',
+               f'<rect class="ca" x="{36 + len(cmd) * 9.1 + 4:.0f}" y="35" width="9" height="17" fill="{t["accent"]}"/>']
         x0, y0 = 46, 84
         out.append(f'<rect class="br" {d(0.3)} x="{x0-1.5}" y="{y0}" width="3" height="{(len(items)-1)*44}" fill="{t["accent"]}"/>')
         for i, item in enumerate(items):
@@ -368,7 +414,8 @@ def about() -> None:
 # ---- 3 · stack ----------------------------------------------------------------------
 def stack() -> None:
     tools = CONFIG["stack"]
-    per, tw, th, gap = 8, 136, 104, 12
+    per, th, gap = 9, 104, 12
+    tw = (FULL - 108 - (per - 1) * gap) / per
     rows = math.ceil(len(tools) / per)
     w, h = FULL, 92 + rows * th + (rows - 1) * gap + 34
     x0 = (w - (per * tw + (per - 1) * gap)) / 2
@@ -379,7 +426,7 @@ def stack() -> None:
             r, c = divmod(i, per)
             x, y = x0 + c * (tw + gap), 80 + r * (th + gap)
             out.append(f'<g class="fl" {d(0.2 + i * 0.12)}>'
-                       f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="12" fill="{t["panel"]}"/>'
+                       f'<rect x="{x:.1f}" y="{y}" width="{tw:.1f}" height="{th}" rx="12" fill="{t["panel"]}"/>'
                        + icon(slug, x + tw / 2 - 17, y + 20, 34, t["text"])
                        + text(x + tw / 2, y + th - 18, name, t, 13, anchor="middle") + '</g>')
         return "".join(out)
@@ -666,17 +713,85 @@ def commits_card(stats: dict) -> bool:
     return True
 
 
+# ---- 8c · AI and experience ---------------------------------------------------------------------
+def ai_card() -> None:
+    items = CONFIG.get("ai", [])
+    if not items:
+        return
+    w, h = FULL, 132 + len(items) * 50
+
+    def draw(t, theme):
+        out = [title(36, 52, "AI in my work", t)]
+        # a small grid that "thinks": squares pulse in a loop
+        rng = hashlib.sha256(b"ai").digest()
+        for k in range(24):
+            r, c = divmod(k, 8)
+            out.append(f'<rect class="live" style="animation-delay:{(rng[k] % 16) / 10:.1f}s" x="{w - 36 - (8 - c) * 18}" y="{30 + r * 18}" '
+                       f'width="14" height="14" rx="3" fill="{t["sq"][1 + rng[k] % 4]}"/>')
+        for i, item in enumerate(items):
+            y = 108 + i * 50
+            out.append(sq(36, y - 15, 18, t["sq"][4 - i % 3], delay=0.3 + i * 0.25, r=4))
+            out.append(f'<g class="sl" {d(0.4 + i * 0.25)}>' + text(70, y, item["name"], t, 16, weight=700)
+                       + text(260, y, item["what"], t, 14, t["muted"])
+                       + f'<rect x="{w - 36 - len(item["tag"]) * 8 - 24}" y="{y - 18}" width="{len(item["tag"]) * 8 + 24}" height="26" rx="6" fill="{t["panel"]}"/>'
+                       + text(w - 36 - (len(item["tag"]) * 8 + 24) / 2, y, item["tag"], t, 12, t["accent"], 700, "middle") + '</g>')
+        if CONFIG.get("ai_tools"):
+            out.append(f'<g class="o" {d(0.6 + len(items) * 0.25)}>'
+                       + text(36, h - 26, "+ " + CONFIG["ai_tools"], t, 13, t["muted"]) + '</g>')
+        return "".join(out)
+
+    write("ai", w, h, "AI in my work: " + "; ".join(f'{i["name"]}: {i["what"]}' for i in items), draw)
+
+
+def experience_card() -> None:
+    items = CONFIG.get("experience", [])
+    if not items:
+        return
+    w, h = FULL, 316
+    x0, x1, ly = 70, FULL - 70, 112
+    gap = (x1 - x0) / max(1, len(items) - 1)
+
+    def draw(t, theme):
+        out = [title(36, 52, "Experience", t)]
+        # the timeline is a row of squares lighting up from left to right
+        n = int((x1 - x0) / 16) + 1
+        for k in range(n):
+            out.append(sq(x0 + k * 16 - 5, ly - 5, 10, t["sq"][0], cls=None, r=2))
+            out.append(sq(x0 + k * 16 - 5, ly - 5, 10, t["sq"][2], delay=0.2 + k * 0.025, r=2))
+        for i, item in enumerate(items):
+            x = x0 + i * gap
+            delay = 0.2 + (x - x0) / 16 * 0.025
+            last = i == len(items) - 1
+            anchor = "start" if i == 0 else "end" if last else "middle"
+            if last:
+                out.append(f'<circle class="ha" cx="{x}" cy="{ly}" r="14" fill="{t["accent"]}"/>')
+            out.append(sq(x - 12, ly - 12, 24, t["sq"][4] if last else t["sq"][3], delay=delay, r=5))
+            out.append(f'<g class="o" {d(delay + .1)}>'
+                       + text(x if i else x - 12, ly + 48, item["year"], t, 22, t["accent"], 700, anchor if i else "start")
+                       + text(x if i else x - 12, ly + 76, item["role"], t, 15, weight=700, anchor=anchor if i else "start")
+                       + text(x if i else x - 12, ly + 98, item["org"], t, 13, t["muted"], anchor=anchor if i else "start")
+                       + "".join(text(x if i else x - 12, ly + 120 + k * 18, part, t, 11, t["muted"], anchor=anchor if i else "start")
+                                 for k, part in enumerate(item["what"].split(" · ")))
+                       + '</g>')
+        if CONFIG.get("education"):
+            out.append(f'<g class="o" {d(1.6)}>' + sq(36, h - 36, 12, t["accent"], cls=None, r=2)
+                       + text(58, h - 26, CONFIG["education"], t, 13, t["muted"]) + '</g>')
+        return "".join(out)
+
+    write("experience", w, h, "Experience: " + "; ".join(f'{i["year"]} {i["role"]}, {i["org"]}' for i in items), draw)
+
+
 # ---- 9 · links + footer -------------------------------------------------------------------
 def links() -> None:
-    w, h = 300, 76
+    w, h = 240, 76
     for i, link in enumerate(CONFIG["links"]):
         def draw(t, theme, link=link, i=i):
-            if link["icon"] == "github":
-                mark = icon("github", 28, 26, 24, t["text"])
+            if link["icon"] in ("github", "doc"):
+                mark = icon(link["icon"], 26, 26, 24, t["text"])
             else:
                 mark = "".join(sq(28 + (k % 2) * 13, 26 + (k // 2) * 13, 11, t["sq"][[3, 1, 2, 4][(k + i) % 4]], delay=0.2 + k * 0.1, r=2)
                                for k in range(4))
-            return (mark + text(74, 45, link["label"], t, 17, weight=700)
+            return (mark + text(66, 45, link["label"], t, 17, weight=700)
                     + f'<g class="ai" {d(0.4)}><text class="n" x="{w-34}" y="46" font-size="16" fill="{t["accent"]}">↗</text></g>')
 
         write(f"link-{link['slug']}", w, h, link["label"], draw)
@@ -685,14 +800,15 @@ def links() -> None:
 def footer(stats: dict) -> None:
     w, h = FULL, 150
     stamp = stats.get("updated") or dt.date.today().isoformat()
-    n, s, g = 48, 21, 4.5
+    n, s, g = 47, 21, 4.5
 
     def draw(t, theme):
         out = [text(36, 50, "$ git push origin main", t, 17, weight=700)]
         for i in range(n):
             lv = 1 if i < n * .3 else 2 if i < n * .55 else 3 if i < n * .8 else 4
             out.append(sq(36 + i * (s + g), 72, s, t["sq"][0], cls=None, r=4))
-            out.append(sq(36 + i * (s + g), 72, s, t["sq"][lv], delay=0.3 + i * 0.06, r=4))
+            out.append(f'<g class="wv" style="animation-delay:{i * 0.05:.2f}s">'
+                       + sq(36 + i * (s + g), 72, s, t["sq"][lv], delay=0.3 + i * 0.06, r=4) + '</g>')
         out.append(f'<g class="sl" {d(0.4 + n * 0.06)}>' + sq(36, 116, 11, t["accent"], cls=None, r=2)
                    + text(56, 126, "Everything up-to-date", t, 14, t["muted"]) + '</g>')
         out.append(text(w - 36, 126, f"updated {stamp}", t, 12, t["muted"], anchor="end"))
@@ -717,12 +833,15 @@ def readme(items: list[dict], has_commits: bool) -> None:
     for k in range(0, len(items), 2):
         rows.append("".join(picture(f"project-{k + j + 1}", "49%", f"{p['name']}: {p['description']}", p["url"])
                             for j, p in enumerate(items[k:k + 2])))
-    link_row = "".join(picture(f"link-{l['slug']}", "23%", l["label"], l["url"]) for l in CONFIG["links"])
+    link_w = f"{max(15, 96 // len(CONFIG['links']))}%"
+    link_row = "".join(picture(f"link-{l['slug']}", link_w, l["label"], l["url"]) for l in CONFIG["links"])
     parts = [
         "<!-- Generated by scripts/render_squares.py from profile.json and live GitHub data. Edit profile.json, not this file. -->",
         '<div align="center">',
         picture("header", "100%", f'{" ".join(CONFIG["name_lines"]).title()}, {CONFIG["role"]}, {CONFIG["location"]}', portfolio),
         picture("about", "100%", "git log: about me"),
+        *([picture("experience", "100%", "Experience timeline", portfolio)] if CONFIG.get("experience") else []),
+        *([picture("ai", "100%", "AI in my work")] if CONFIG.get("ai") else []),
         *([picture("commits", "100%", "Latest commits", f"{gh}?tab=repositories")] if has_commits else []),
         picture("stack", "100%", "Stack: " + ", ".join(n for n, _ in CONFIG["stack"])),
         picture("stats", "49%", "GitHub stats") + picture("languages", "49%", "Languages"),
@@ -748,6 +867,8 @@ def main() -> None:
         old.unlink()
     header(stats, sample, days)
     about()
+    experience_card()
+    ai_card()
     has_commits = commits_card(stats)
     stack()
     stats_card(stats, sample)

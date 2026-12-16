@@ -59,8 +59,16 @@
       "nodedotjs"
     ],
     [
+      "FastAPI",
+      "fastapi"
+    ],
+    [
       "Python",
       "python"
+    ],
+    [
+      "Rust",
+      "rust"
     ],
     [
       "PostgreSQL",
@@ -118,19 +126,38 @@
   "hide_repos": [],
   "projects": [
     {
-      "slug": "alias",
-      "name": "Alias Convert PDF",
-      "repo": "Alias-convertpdf",
-      "description": "Bank statement conversion with OCR and Sage exports.",
+      "repo": "Note-App",
+      "name": "Appel Studio",
+      "description": "Windows meeting studio in Rust: capture, Whisper transcription, briefs and tasks.",
       "tags": [
-        "PaddleOCR",
-        "Docker"
+        "Rust",
+        "Whisper",
+        "SQLite"
       ]
     },
     {
-      "slug": "teamtalk",
-      "name": "TeamTalk",
+      "repo": "Meeting-Planner",
+      "name": "Meeting Planner",
+      "description": "Meeting room booking delivered for a client, from needs to production.",
+      "tags": [
+        "React",
+        "ASP.NET Core",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "repo": "Application-web-de-gestion-des-demandes-des-equipements",
+      "name": "Equipment Requests",
+      "description": "IT equipment requests from submission to approval, built at Munisys.",
+      "tags": [
+        "Spring Boot",
+        "React",
+        "JWT"
+      ]
+    },
+    {
       "repo": "Team-Talk",
+      "name": "TeamTalk",
       "description": "Full-stack team communication platform.",
       "tags": [
         "Full stack",
@@ -138,23 +165,12 @@
       ]
     },
     {
-      "slug": "equipment",
-      "name": "Equipment Requests",
-      "repo": "Application-web-de-gestion-des-demandes-des-equipements",
-      "description": "IT equipment requests and approval workflows.",
+      "repo": "Alias-convertpdf",
+      "name": "Alias Convert PDF",
+      "description": "Bank statement conversion with OCR and Sage exports.",
       "tags": [
-        "Spring Boot",
-        "React"
-      ]
-    },
-    {
-      "slug": "meeting",
-      "name": "Meeting Planner",
-      "repo": "Meeting-Planner",
-      "description": "Meeting room booking and availability.",
-      "tags": [
-        "ASP.NET",
-        "React"
+        "PaddleOCR",
+        "Docker"
       ]
     }
   ],
@@ -164,6 +180,12 @@
       "label": "Portfolio",
       "url": "https://im-fix.vercel.app/",
       "icon": "globe"
+    },
+    {
+      "slug": "cv",
+      "label": "CV",
+      "url": "https://im-fix.vercel.app/Resume.pdf",
+      "icon": "doc"
     },
     {
       "slug": "github",
@@ -183,5 +205,57 @@
       "url": "mailto:imad.jennah.pro@gmail.com",
       "icon": "mail"
     }
-  ]
+  ],
+  "brand": "ImFix",
+  "open_to_work": true,
+  "ai": [
+    {
+      "name": "Facture-AI",
+      "what": "LLM APIs extract invoice data from PDFs, with a chat assistant to query them.",
+      "tag": "LLM"
+    },
+    {
+      "name": "Convert PDF",
+      "what": "Bank statement PDFs to Excel, CSV and Sage exports, with OCR.",
+      "tag": "OCR"
+    },
+    {
+      "name": "Appel Studio",
+      "what": "Rust app for meetings: Whisper transcription with darija, briefs and tasks.",
+      "tag": "Speech"
+    },
+    {
+      "name": "Insect Detector",
+      "what": "Computer vision model that classifies insects.",
+      "tag": "Vision"
+    }
+  ],
+  "ai_tools": "AI-assisted development with Codex and Claude Code",
+  "experience": [
+    {
+      "year": "2023",
+      "role": "Full stack intern",
+      "org": "Eurafric Information",
+      "what": "DevOps maturity assessment · Angular, Spring Boot"
+    },
+    {
+      "year": "2024",
+      "role": "Full stack intern",
+      "org": "Munisys",
+      "what": "IT equipment requests · React, Spring Boot"
+    },
+    {
+      "year": "2025",
+      "role": "Freelance full stack",
+      "org": "Remote",
+      "what": "Meeting room booking · React, ASP.NET Core"
+    },
+    {
+      "year": "2026",
+      "role": "Freelance AI full stack",
+      "org": "Freelance",
+      "what": "Facture-AI and Convert PDF · LLM, FastAPI"
+    }
+  ],
+  "education": "Engineering degree in computer science and networks, MIAGE · EMSI Casablanca"
 }
