@@ -11,7 +11,6 @@ Inputs:
   data/contributions.json  contribution calendar (scripts/fetch_github.py)
   data/github.json         stats and languages (scripts/fetch_github.py); when it
                            is missing the cards show sample data with a label
-  data/portrait.b64        the photo redrawn as squares
   data/icons.json          logos from simple-icons (CC0)
 
 Set STATIC=1 to render every card in its finished state (for previews).
@@ -42,7 +41,7 @@ FONT = "'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation 
 FULL, HALF = 1280, 630
 
 # ---- colours ----------------------------------------------------------------------
-# squares: empty -> full. face: 6 shades from "background-like" to "strongest" for the portrait.
+# squares: empty -> full.
 PALETTES = {
     "red": {
         "light": dict(bg="#FBF3EC", border="#EAD3CC", text="#1E0B0C", muted="#7A5E5A", panel="#F3E3DD",
@@ -231,46 +230,39 @@ FONT5x7 = {
     " ": ["00000"] * 7,
 }
 
-# head and neck outline on the 40x40 grid (column, row), used to drop the curtain behind
-HEAD = [(14, 1), (22, 0), (29, 2), (32, 7), (32, 14), (31, 20), (29, 26), (25, 31), (25, 34), (30, 37), (36, 40),
-        (5, 40), (11, 37), (14, 33), (13, 28), (9, 23), (8, 17), (10, 15), (10, 8)]
-
-
-def inside(px: float, py: float, poly) -> bool:
-    hit = False
-    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
-        if (y1 > py) != (y2 > py) and px < x1 + (py - y1) * (x2 - x1) / (y2 - y1):
-            hit = not hit
-    return hit
-
-
-def portrait_levels(n: int = 40) -> list[list[int]]:
-    """0 = empty background, 1..6 = brightness of the face from dark to light."""
-    raw = base64.b64decode((DATA / "portrait.b64").read_text())
-    img = ImageOps.grayscale(Image.open(io.BytesIO(raw)))
-    w, h = img.size
-    side = int(w * 0.62)
-    left, top = int(w * 0.18), int(h * 0.07)
-    crop = img.crop((left, top, left + side, top + side)).resize((n, n), Image.LANCZOS)
-    px = crop.load()
-    face = sorted(px[c, r] for r in range(n) for c in range(n) if inside(c + .5, r + .5, HEAD))
-    lo, hi = face[len(face) * 4 // 100], face[len(face) * 97 // 100]
+def logo_levels(n: int = 40) -> list[list[int]]:
+    """The </> logo on an n x n grid: 0 = outside, 1..3 = disc (inner to edge), 6 = logo stroke."""
+    from PIL import ImageDraw
+    k = 12  # supersampling
+    img = Image.new("L", (n * k, n * k), 0)
+    dr = ImageDraw.Draw(img)
+    # the logo path (M27 31 8 52l19 21 M64 31l19 21-19 21 M56 15 36 89), centred on the grid
+    sc, ox, oy = 0.33 * k, (20 - 45.5 * 0.33) * k, (20 - 52 * 0.33) * k
+    pts = lambda seq: [(ox + x * sc, oy + y * sc) for x, y in seq]
+    for seq in ([(27, 31), (8, 52), (27, 73)], [(64, 31), (83, 52), (64, 73)], [(56, 15), (36, 89)]):
+        dr.line(pts(seq), fill=255, width=int(2.6 * k), joint="curve")
+        for x, y in pts(seq):
+            r = 1.3 * k
+            dr.ellipse((x - r, y - r, x + r, y + r), fill=255)
+    small = img.resize((n, n), Image.BOX).load()
     grid = []
     for row in range(n):
         line = []
         for col in range(n):
-            if not inside(col + .5, row + .5, HEAD):
+            dist = math.hypot(col + .5 - n / 2, row + .5 - n / 2)
+            if small[col, row] > 110:
+                line.append(6)
+            elif dist <= n / 2 - .3:
+                line.append(1 if dist < n * .3 else 2 if dist < n * .42 else 3)
+            else:
                 line.append(0)
-                continue
-            v = min(1, max(0, (px[col, row] - lo) / max(1, hi - lo)))
-            line.append(1 + min(5, int(v * 6)))
         grid.append(line)
     return grid
 
 
-def header() -> None:
+def header(stats: dict, sample: bool, days: list[dict]) -> None:
     w, h = FULL, 420
-    grid = portrait_levels()
+    grid = logo_levels()
     lines = [s.upper() for s in CONFIG["name_lines"]]
     cols = max(len(s) for s in lines) * 6 + 1
     rows = len(lines) * 8 + 1
@@ -283,57 +275,77 @@ def header() -> None:
                 for c, b in enumerate(bits):
                     if b == "1":
                         lit.add((1 + li * 8 + r, 1 + ci * 6 + c))
-    step_n = min(640 / cols, 280 / rows)
+    nx, ny = 440, 36
+    step_n = min((w - nx - 40) / cols, 236 / rows)
     cell_n = step_n * 0.82
-    nx, ny = 380, 36
+    info = streaks(days)
+    live = [f"{stats['repos']} repos", f"{stats['commits']:,} commits", f"{info['total']:,} contributions",
+            f"{info['current']}-day streak"]
 
     def draw(t, theme):
         out = []
-        # portrait: 40x40, built diagonally
-        step, cell, px0, py0 = 8.6, 7.4, 36, 36
-        out.append(f'<defs><pattern id="pg" x="{px0}" y="{py0}" width="{step}" height="{step}" patternUnits="userSpaceOnUse">'
-                   f'<rect width="{cell}" height="{cell}" rx="1.6" fill="{t["sq"][0]}"/></pattern></defs>'
-                   f'<rect x="{px0}" y="{py0}" width="{40*step}" height="{40*step}" fill="url(#pg)"/><g>')
-        groups: dict[int, list[str]] = {}
+        # the </> logo in squares, where the photo was: rippling build, sheen, and the kept spin
+        step, cell, lx, ly = 8.6, 7.4, 36, 36
+        c = 20 * step
+        out.append(f'<defs><pattern id="pg" x="{lx}" y="{ly}" width="{step}" height="{step}" patternUnits="userSpaceOnUse">'
+                   f'<rect width="{cell}" height="{cell}" rx="1.6" fill="{t["sq"][0]}"/></pattern>'
+                   f'<clipPath id="lg"><circle cx="{lx + c}" cy="{ly + c}" r="{c}"/></clipPath>'
+                   f'<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+                   f'<stop offset=".5" stop-color="#fff" stop-opacity="{.4 if theme == "dark" else .55}"/>'
+                   f'<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+                   f'<clipPath id="nm"><rect x="{nx}" y="{ny}" width="{cols*step_n:.1f}" height="{rows*step_n:.1f}"/></clipPath></defs>')
+        out.append(f'<rect x="{lx}" y="{ly}" width="{40*step}" height="{40*step}" fill="url(#pg)"/>')
+        out.append(f'<circle class="rg" cx="{lx + c}" cy="{ly + c}" r="{c - 6}" fill="none" stroke="{t["accent"]}" stroke-width="3"/>')
+        disc = {1: t["sq"][1], 2: t["sq"][1], 3: t["sq"][2]} if theme == "dark" else {1: t["sq"][1], 2: t["sq"][1], 3: t["sq"][2]}
+        rings: dict[int, list[str]] = {}
+        strokes: dict[int, list[str]] = {}
         for row in range(40):
             for col in range(40):
                 v = grid[row][col]
                 if not v:
                     continue
-                shade = t["face"][v - 1] if theme == "dark" else t["face"][6 - v]
-                groups.setdefault((row + col) // 2, []).append(
-                    sq(px0 + col * step, py0 + row * step, cell, shade, cls=None, r=1.6))
-        for k, cells in sorted(groups.items()):
-            out.append(f'<g class="o" {d(0.2 + k * 0.045)}>{"".join(cells)}</g>')
+                x, y = lx + col * step, ly + row * step
+                if v == 6:
+                    fill = t["sq"][4] if (row + col) % 7 else t["sq"][3]
+                    strokes.setdefault(col // 2, []).append(sq(x, y, cell, fill, cls=None, r=1.6))
+                else:
+                    ring = int(math.hypot(col + .5 - 20, row + .5 - 20))
+                    rings.setdefault(ring, []).append(sq(x, y, cell, disc[v], cls=None, r=1.6))
+        out.append('<g class="code-turn">')
+        for k, cells in sorted(rings.items()):
+            out.append(f'<g class="o" {d(0.1 + k * 0.05)}>{"".join(cells)}</g>')
+        for k, cells in sorted(strokes.items()):
+            out.append(f'<g class="o" {d(1.1 + k * 0.06)}>{"".join(cells)}</g>')
         out.append('</g>')
+        out.append(f'<g clip-path="url(#lg)"><rect class="sh" style="animation-delay:2.6s" x="{lx}" y="{ly - 20}" '
+                   f'width="110" height="{40*step+40}" fill="url(#gl)" transform="translate(-300 0)"/></g>')
         # name on a contribution graph
-        out.append(f'<defs><clipPath id="nm"><rect x="{nx}" y="{ny}" width="{cols*step_n:.1f}" height="{rows*step_n:.1f}"/></clipPath>'
-                   f'<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
-                   f'<stop offset=".5" stop-color="#fff" stop-opacity="{.45 if theme == "dark" else .6}"/>'
-                   f'<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>')
         for r in range(rows):
-            for c in range(cols):
-                lvl = noise[r][c] if (r, c) not in lit else 1
-                out.append(sq(nx + c * step_n, ny + r * step_n, cell_n, t["sq"][lvl], cls=None, r=2))
-        for (r, c) in sorted(lit, key=lambda rc: rc[1]):
-            fill = t["sq"][4] if (r + c) % 4 else t["sq"][3]
-            out.append(sq(nx + c * step_n, ny + r * step_n, cell_n, fill, delay=1.4 + c * 0.05, r=2))
+            for cc in range(cols):
+                lvl = noise[r][cc] if (r, cc) not in lit else 1
+                out.append(sq(nx + cc * step_n, ny + r * step_n, cell_n, t["sq"][lvl], cls=None, r=2))
+        for (r, cc) in sorted(lit, key=lambda rc: rc[1]):
+            fill = t["sq"][4] if (r + cc) % 4 else t["sq"][3]
+            out.append(sq(nx + cc * step_n, ny + r * step_n, cell_n, fill, delay=1.4 + cc * 0.05, r=2))
         out.append(f'<g clip-path="url(#nm)"><rect class="sh" style="animation-delay:3.6s" x="{nx}" y="{ny-20}" '
                    f'width="120" height="{rows*step_n+40:.0f}" fill="url(#gl)" transform="translate(-300 0)"/></g>')
-        ty = ny + rows * step_n + 42
+        ty = ny + rows * step_n + 40
         out.append(f'<g class="sl" {d(3.2)}>{text(nx, ty, CONFIG["role"], t, 24, weight=700)}</g>')
-        out.append(f'<g class="sl" {d(3.4)}>{text(nx, ty + 32, CONFIG["location"], t, 15, t["muted"])}</g>')
-        # spinning </> logo, kept from the previous profile
-        cx, cy = 1150, 175
-        ring = t["border"]
-        out.append(f'<circle class="rg" cx="{cx}" cy="{cy}" r="88" fill="none" stroke="{t["accent"]}" stroke-width="2"/>'
-                   f'<circle cx="{cx}" cy="{cy}" r="88" fill="{t["panel"]}" stroke="{ring}" stroke-width="2"/>'
-                   f'<g class="code-turn"><g transform="translate({cx-72} {cy-84}) scale(1.6)" stroke="{t["text"]}" stroke-width="7" '
-                   f'stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M27 31 8 52l19 21M64 31l19 21-19 21M56 15 36 89"/></g></g>')
-        out.append(f'<rect class="live" x="{cx-6}" y="{cy+118}" width="12" height="12" rx="3" fill="{t["accent"]}"/>')
+        out.append(f'<g class="sl" {d(3.4)}>{text(nx, ty + 30, CONFIG["location"], t, 15, t["muted"])}</g>')
+        # live numbers, refreshed by the workflow
+        x = nx
+        out.append(f'<rect class="live" x="{x}" y="{ty + 52}" width="10" height="10" rx="2.5" fill="{t["accent"]}"/>')
+        x += 22
+        for k, item in enumerate(live):
+            tw = len(item) * 8.4 + 22
+            out.append(f'<g class="q" {d(3.6 + k * 0.15)}><rect x="{x}" y="{ty + 44}" width="{tw:.0f}" height="26" rx="6" fill="{t["panel"]}"/>'
+                       + text(x + tw / 2, ty + 62, item, t, 13, anchor="middle") + '</g>')
+            x += tw + 8
+        if sample:
+            out.append(sample_label(w, h, t))
         return "".join(out)
 
-    write("header", w, h, f'{" ".join(CONFIG["name_lines"])}, {CONFIG["role"]}, {CONFIG["location"]}', draw)
+    write("header", w, h, f'{" ".join(CONFIG["name_lines"])}, {CONFIG["role"]}, {CONFIG["location"]}. ' + ", ".join(live), draw)
 
 
 # ---- 2 · about (git log) ------------------------------------------------------------
@@ -567,27 +579,64 @@ def world_tiles(stats: dict, sample: bool) -> None:
         write(f"world-{world['file']}", w, h, f'{world["label"]}: {num} {world["word"]}. {world["blurb"]}', draw)
 
 
-# ---- 8 · projects ---------------------------------------------------------------------------
-def projects() -> None:
+# ---- 8 · projects (picked automatically from your most recently pushed repos) ---------------
+def project_list(stats: dict) -> list[dict]:
+    """Newest work first. Notes in profile.json fill in names, descriptions and tags."""
+    notes = {n["repo"].lower(): n for n in CONFIG["projects"]}
+    hidden = {r.lower() for r in CONFIG.get("hide_repos", [])}
+    repos = [r for r in stats.get("repo_list", []) if r["name"].lower() not in hidden]
+    if not repos:  # no fetched data yet: the projects from profile.json
+        return [{**n, "url": f"https://github.com/{CONFIG['username']}/{n['repo']}", "language": "", "updated": ""}
+                for n in CONFIG["projects"]][:4]
+    out = []
+    for r in repos[:CONFIG.get("project_count", 4)]:
+        note = notes.get(r["name"].lower(), {})
+        tags = note.get("tags") or r["topics"][:3] or ([r["language"]] if r["language"] else [])
+        out.append({"slug": re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-"),
+                    "name": note.get("name") or r["name"].replace("-", " "),
+                    "description": note.get("description") or r["description"] or "",
+                    "tags": tags, "url": r["url"], "language": r["language"], "updated": r["pushed_at"][:10]})
+    return out
+
+
+def wrap(s: str, n: int) -> list[str]:
+    lines, line = [], ""
+    for word in s.split():
+        if line and len(line) + 1 + len(word) > n:
+            lines.append(line)
+            line = word
+        else:
+            line = f"{line} {word}".strip()
+    return lines + [line] if line else lines
+
+
+def projects(items: list[dict], stats: dict) -> None:
+    count = len(stats.get("repo_list", [])) or None
+
     def heading(t, theme):
         out = [title(36, 58, "What I’m building", t, 26)]
+        if count:
+            out.append(text(36 + 330, 57, f"{count} public repos · newest activity first", t, 13, t["muted"]))
         for i in range(5):
             out.append(sq(FULL - 36 - (5 - i) * 32, 36, 26, t["sq"][i], delay=0.2 + i * 0.12, r=5))
         return "".join(out)
 
     write("building", FULL, 92, "What I’m building", heading)
     w, h = HALF, 190
-    for p in CONFIG["projects"]:
+    for slot, p in enumerate(items):
         bits = hashlib.sha1(p["name"].encode()).digest()
 
         def draw(t, theme, p=p, bits=bits):
-            out = [f'<g class="sl" {d(0.2)}>' + title(32, 52, p["name"], t, 22) + '</g>']
-            out.append(f'<g class="o" {d(0.4)}>' + text(32, 88, p["description"], t, 13, t["muted"]) + '</g>')
+            name = p["name"] if len(p["name"]) <= 30 else p["name"][:29] + "…"
+            out = [f'<g class="sl" {d(0.2)}>' + title(32, 52, name, t, 22) + '</g>']
+            desc = wrap(p["description"], 52)[:2] or [f"Updated {p['updated']}" if p["updated"] else ""]
+            for k, line in enumerate(desc):
+                out.append(f'<g class="o" {d(0.4 + k * .1)}>' + text(32, 84 + k * 20, line, t, 13, t["muted"]) + '</g>')
             x = 32
-            for k, tag in enumerate(p["tags"]):
+            for k, tag in enumerate(p["tags"][:3]):
                 tw = len(tag) * 8 + 24
-                out.append(f'<g class="q" {d(0.6 + k * 0.15)}><rect x="{x}" y="128" width="{tw}" height="28" rx="6" fill="{t["panel"]}"/>'
-                           + text(x + tw / 2, 147, tag, t, 12, anchor="middle") + '</g>')
+                out.append(f'<g class="q" {d(0.6 + k * 0.15)}><rect x="{x}" y="132" width="{tw}" height="28" rx="6" fill="{t["panel"]}"/>'
+                           + text(x + tw / 2, 151, tag, t, 12, anchor="middle") + '</g>')
                 x += tw + 10
             for k in range(9):
                 r, c = divmod(k, 3)
@@ -595,7 +644,33 @@ def projects() -> None:
             out.append(text(w - 32, h - 22, "↗", t, 16, t["accent"], anchor="end"))
             return "".join(out)
 
-        write(f"project-{p['slug']}", w, h, f'{p["name"]}: {p["description"]}', draw)
+        write(f"project-{slot + 1}", w, h, f'{p["name"]}: {p["description"]}', draw)
+
+
+# ---- 8b · latest commits ----------------------------------------------------------------------
+def commits_card(stats: dict) -> bool:
+    commits = stats.get("recent_commits", [])[:5]
+    if not commits:
+        return False
+    w, h = FULL, 96 + len(commits) * 40
+
+    def draw(t, theme):
+        out = [text(36, 48, "$ git log --all --oneline -5", t, 15, t["muted"]),
+               f'<rect class="live" x="{w - 48}" y="38" width="12" height="12" rx="3" fill="{t["accent"]}"/>',
+               text(w - 60, 49, "live", t, 12, t["muted"], anchor="end")]
+        for i, c in enumerate(commits):
+            y = 86 + i * 40
+            when = dt.datetime.fromisoformat(c["date"].replace("Z", "+00:00")).strftime("%b %d")
+            msg = c["message"] if len(c["message"]) <= 72 else c["message"][:71] + "…"
+            out.append(sq(36, y - 13, 14, t["sq"][4 - min(3, i)], delay=0.2 + i * 0.25, r=3))
+            out.append(f'<g class="sl" {d(0.3 + i * 0.25)}>' + text(64, y, c["sha"], t, 14, t["accent"])
+                       + text(140, y, c["repo"], t, 14, weight=700)
+                       + text(140 + len(c["repo"]) * 8.6 + 16, y, msg, t, 14, t["muted"])
+                       + text(w - 36, y, when, t, 13, t["muted"], anchor="end") + '</g>')
+        return "".join(out)
+
+    write("commits", w, h, "Latest commits: " + "; ".join(f'{c["repo"]}: {c["message"]}' for c in commits), draw)
+    return True
 
 
 # ---- 9 · links + footer -------------------------------------------------------------------
@@ -614,8 +689,9 @@ def links() -> None:
         write(f"link-{link['slug']}", w, h, link["label"], draw)
 
 
-def footer() -> None:
+def footer(stats: dict) -> None:
     w, h = FULL, 150
+    stamp = stats.get("updated") or dt.date.today().isoformat()
     n, s, g = 48, 21, 4.5
 
     def draw(t, theme):
@@ -626,6 +702,7 @@ def footer() -> None:
             out.append(sq(36 + i * (s + g), 72, s, t["sq"][lv], delay=0.3 + i * 0.06, r=4))
         out.append(f'<g class="sl" {d(0.4 + n * 0.06)}>' + sq(36, 116, 11, t["accent"], cls=None, r=2)
                    + text(56, 126, "Everything up-to-date", t, 14, t["muted"]) + '</g>')
+        out.append(text(w - 36, 126, f"updated {stamp}", t, 12, t["muted"], anchor="end"))
         return "".join(out)
 
     write("footer", w, h, "git push origin main: Everything up-to-date", draw)
@@ -638,28 +715,28 @@ def picture(name: str, width: str, alt: str, url: str | None = None) -> str:
     return f'<a href="{escape(url)}">{img}</a>' if url else img
 
 
-def readme(stats: dict) -> None:
+def readme(items: list[dict], has_commits: bool) -> None:
     user = CONFIG["username"]
     gh = f"https://github.com/{user}"
     portfolio = next((l["url"] for l in CONFIG["links"] if l["slug"] == "portfolio"), gh)
     worlds = "".join(picture(f"world-{x['file']}", "32%", f"{x['label']}: {x['blurb']}", portfolio) for x in CONFIG["worlds"])
-    projs = CONFIG["projects"]
     rows = []
-    for k in range(0, len(projs), 2):
-        rows.append("".join(picture(f"project-{p['slug']}", "49%", f"{p['name']}: {p['description']}", f"{gh}/{p['repo']}")
-                            for p in projs[k:k + 2]))
+    for k in range(0, len(items), 2):
+        rows.append("".join(picture(f"project-{k + j + 1}", "49%", f"{p['name']}: {p['description']}", p["url"])
+                            for j, p in enumerate(items[k:k + 2])))
     link_row = "".join(picture(f"link-{l['slug']}", "23%", l["label"], l["url"]) for l in CONFIG["links"])
     parts = [
-        "<!-- Generated by scripts/render_squares.py from profile.json. Edit profile.json, not this file. -->",
+        "<!-- Generated by scripts/render_squares.py from profile.json and live GitHub data. Edit profile.json, not this file. -->",
         '<div align="center">',
         picture("header", "100%", f'{" ".join(CONFIG["name_lines"]).title()}, {CONFIG["role"]}, {CONFIG["location"]}', portfolio),
         picture("about", "100%", "git log: about me"),
+        *([picture("commits", "100%", "Latest commits", f"{gh}?tab=repositories")] if has_commits else []),
         picture("stack", "100%", "Stack: " + ", ".join(n for n, _ in CONFIG["stack"])),
         picture("stats", "49%", "GitHub stats") + picture("languages", "49%", "Languages"),
         picture("streak", "100%", "Contribution graph and streaks"),
         picture("months", "100%", "Contributions month by month"),
         worlds,
-        picture("building", "100%", "What I’m building"),
+        picture("building", "100%", "What I’m building", f"{gh}?tab=repositories"),
         *rows,
         link_row,
         picture("footer", "100%", "git push origin main: Everything up-to-date"),
@@ -673,18 +750,22 @@ def readme(stats: dict) -> None:
 def main() -> None:
     stats, sample = load_stats()
     days = load_days()
-    header()
+    items = project_list(stats)
+    for old in [*OUT.glob("project-*.svg"), *OUT.glob("commits-*.svg")]:  # these cards come and go with the data
+        old.unlink()
+    header(stats, sample, days)
     about()
+    has_commits = commits_card(stats)
     stack()
     stats_card(stats, sample)
     languages_card(stats, sample)
     streak_card(days)
     months_card(days)
     world_tiles(stats, sample)
-    projects()
+    projects(items, stats)
     links()
-    footer()
-    readme(stats)
+    footer(stats)
+    readme(items, has_commits)
 
 
 if __name__ == "__main__":

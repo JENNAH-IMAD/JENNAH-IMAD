@@ -11,6 +11,7 @@ back to sample data with a "Sample data" label. Numbers are never invented.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import re
@@ -69,6 +70,22 @@ def fetch_stats(token: str) -> dict:
         for lang, size in api(s, f"repos/{USER}/{repo['name']}/languages").items():
             languages[lang] = languages.get(lang, 0) + size
     count = lambda q: api(s, "search/issues", q=q, per_page=1)["total_count"]
+    profile_repo = USER.lower()
+    public = sorted((r for r in own if r["name"].lower() != profile_repo and not r.get("archived")),
+                    key=lambda r: r["pushed_at"], reverse=True)
+    repo_list = [{"name": r["name"], "description": r.get("description") or "", "language": r.get("language") or "",
+                  "topics": r.get("topics") or [], "stars": r["stargazers_count"], "url": r["html_url"],
+                  "created_at": r["created_at"], "pushed_at": r["pushed_at"]} for r in public]
+    recent = []
+    for repo in public[:6]:
+        try:
+            for c in api(s, f"repos/{USER}/{repo['name']}/commits", author=USER, per_page=4):
+                recent.append({"repo": repo["name"], "sha": c["sha"][:7],
+                               "message": c["commit"]["message"].splitlines()[0][:90],
+                               "date": c["commit"]["author"]["date"]})
+        except requests.HTTPError:  # empty repository
+            continue
+    recent.sort(key=lambda c: c["date"], reverse=True)
     commits = api(s, "search/commits", q=f"author:{USER}", per_page=1)["total_count"]
     return {
         "user": USER,
@@ -79,6 +96,9 @@ def fetch_stats(token: str) -> dict:
         "repos": len(own),
         "followers": user.get("followers", 0),
         "languages": dict(sorted(languages.items(), key=lambda kv: -kv[1])),
+        "repo_list": repo_list,
+        "recent_commits": recent[:6],
+        "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     }
 
 
