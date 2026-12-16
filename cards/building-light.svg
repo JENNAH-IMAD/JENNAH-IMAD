@@ -13,6 +13,12 @@
 @keyframes nudge{0%,100%{transform:none}50%{transform:translate(3px,-3px)}}
 @keyframes roll{from{transform:translateY(60px)}to{transform:none}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes nameA{0%,42%{opacity:1}48%,94%{opacity:0}100%{opacity:1}}
+@keyframes nameB{0%,44%{opacity:0}50%,92%{opacity:1}98%,100%{opacity:0}}
+@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes type{0%{transform:scaleX(1)}12%,86%{transform:scaleX(0)}92%,100%{transform:scaleX(1)}}
+@keyframes wave{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+@keyframes halo{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
 .q{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop 12s cubic-bezier(.2,.8,.2,1) infinite both}
 .o{opacity:0;animation:fadec 12s ease-out infinite both}
 .dr{opacity:0;transform-box:fill-box;animation:drop 12s cubic-bezier(.2,.8,.2,1) infinite both}
@@ -27,5 +33,11 @@
 .n{transform-box:fill-box;animation:nudge 1.8s ease-in-out infinite}
 .ro{transform-box:fill-box;animation:roll .8s cubic-bezier(.15,.8,.2,1) both}
 .live{animation:blink 1.6s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){.q,.o,.dr,.fl,.sl,.br,.code-turn,.ti,.ai,.n,.ro,.live{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg,.cu{display:none}.cf{opacity:1!important}}
+.na{animation:nameA 12s ease-in-out infinite both}
+.nb{opacity:0;animation:nameB 12s ease-in-out infinite both}
+.ca{animation:caret 1s steps(1) infinite}
+.ty{transform-box:fill-box;transform-origin:right;animation:type 12s steps(18) infinite both}
+.wv{transform-box:fill-box;animation:wave 2.4s ease-in-out infinite}
+.ha{transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}
+@media (prefers-reduced-motion: reduce){.q,.o,.dr,.fl,.sl,.br,.code-turn,.ti,.ai,.n,.ro,.live,.na,.wv{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg,.cu,.nb,.ty,.ha{display:none}.cf{opacity:1!important}.ca{animation:none}}
 </style><rect x=".5" y=".5" width="1279" height="91" rx="14" fill="#FBF3EC" stroke="#EAD3CC"/><g font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"><text x="36" y="58" font-size="26" font-weight="700" text-anchor="start" fill="#1E0B0C" >What I’m building</text><text x="366" y="57" font-size="13" font-weight="400" text-anchor="start" fill="#7A5E5A" >11 public repos · newest activity first</text><rect class="q" style="animation-delay:0.20s" x="1084.0" y="36.0" width="26.0" height="26.0" rx="5.0" fill="#F1E2DD"/><rect class="q" style="animation-delay:0.32s" x="1116.0" y="36.0" width="26.0" height="26.0" rx="5.0" fill="#F7C6BF"/><rect class="q" style="animation-delay:0.44s" x="1148.0" y="36.0" width="26.0" height="26.0" rx="5.0" fill="#F08A80"/><rect class="q" style="animation-delay:0.56s" x="1180.0" y="36.0" width="26.0" height="26.0" rx="5.0" fill="#E1141A"/><rect class="q" style="animation-delay:0.68s" x="1212.0" y="36.0" width="26.0" height="26.0" rx="5.0" fill="#9A0B10"/></g></svg>
