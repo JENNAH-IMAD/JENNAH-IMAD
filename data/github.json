@@ -1,7 +1,7 @@
 {
   "user": "JENNAH-IMAD",
-  "commits": 247,
-  "prs": 6,
+  "commits": 259,
+  "prs": 17,
   "issues": 0,
   "stars": 0,
   "repos": 12,
@@ -9,7 +9,7 @@
   "languages": {
     "TypeScript": 989994,
     "Rust": 716868,
-    "C#": 419517,
+    "C#": 388377,
     "JavaScript": 296875,
     "Java": 135821,
     "CSS": 67616,
@@ -30,87 +30,7 @@
       "stars": 0,
       "url": "https://github.com/JENNAH-IMAD/Note-App",
       "created_at": "2026-12-14T20:25:43Z",
-      "pushed_at": "2026-12-16T02:12:38Z"
-    },
-    {
-      "name": "Portfolio",
-      "description": "Personal portfolio developed with React, Vite, and Tailwind CSS",
-      "language": "JavaScript",
-      "topics": [],
-      "stars": 0,
-      "url": "https://github.com/JENNAH-IMAD/Portfolio",
-      "created_at": "2026-03-16T11:55:12Z",
-      "pushed_at": "2026-12-04T20:13:08Z"
-    },
-    {
-      "name": "Team-Talk",
-      "description": "",
-      "language": "TypeScript",
-      "topics": [],
-      "stars": 0,
-      "url": "https://github.com/JENNAH-IMAD/Team-Talk",
-      "created_at": "2026-03-16T12:15:38Z",
-      "pushed_at": "2026-03-16T12:22:27Z"
-    },
-    {
-      "name": "Meeting-Planner",
-      "description": "",
-      "language": "JavaScript",
-      "topics": [],
-      "stars": 0,
-      "url": "https://github.com/JENNAH-IMAD/Meeting-Planner",
-      "created_at": "2026-03-02T23:02:13Z",
-      "pushed_at": "2026-03-02T23:08:38Z"
-    },
-    {
-      "name": "kechmara",
-      "description": "",
-      "language": "TypeScript",
-      "topics": [],
-      "stars": 0,
-      "url": "https://github.com/JENNAH-IMAD/kechmara",
-      "created_at": "2026-03-01T15:51:59Z",
-      "pushed_at": "2026-03-01T16:12:04Z"
-    },
-    {
-      "name": "todo-cicd-app",
-      "description": "",
-      "language": "PowerShell",
-      "topics": [],
-      "stars": 0,
-      "url": "https://github.com/JENNAH-IMAD/todo-cicd-app",
-      "created_at": "2025-11-26T12:51:07Z",
-      "pushed_at": "2025-11-27T13:21:53Z"
-    },
-    {
-      "name": "Serveur-Web-Linux-Monitoring",
-      "description": "",
-      "language": "HTML",
-      "topics": [],
-      "stars": 0,
-      "url": "https://github.com/JENNAH-IMAD/Serveur-Web-Linux-Monitoring",
-      "created_at": "2025-11-19T12:04:20Z",
-      "pushed_at": "2025-11-19T12:11:51Z"
-    },
-    {
-      "name": "react-devops-project",
-      "description": "",
-      "language": "JavaScript",
-      "topics": [],
-      "stars": 0,
-      "url": "https://github.com/JENNAH-IMAD/react-devops-project",
-      "created_at": "2025-11-19T08:27:46Z",
-      "pushed_at": "2025-11-19T10:04:22Z"
-    },
-    {
-      "name": "AuthentificationAPP",
-      "description": "",
-      "language": "TypeScript",
-      "topics": [],
-      "stars": 0,
-      "url": "https://github.com/JENNAH-IMAD/AuthentificationAPP",
-      "created_at": "2025-06-06T19:09:35Z",
-      "pushed_at": "2025-06-06T19:51:03Z"
+      "pushed_at": "2026-12-17T15:40:21Z"
     },
     {
       "name": "Insect-detector",
@@ -120,7 +40,27 @@
       "stars": 0,
       "url": "https://github.com/JENNAH-IMAD/Insect-detector",
       "created_at": "2024-03-28T14:27:36Z",
-      "pushed_at": "2025-04-17T10:53:57Z"
+      "pushed_at": "2026-12-17T15:39:51Z"
+    },
+    {
+      "name": "AuthentificationAPP",
+      "description": "",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/JENNAH-IMAD/AuthentificationAPP",
+      "created_at": "2025-06-06T19:09:35Z",
+      "pushed_at": "2026-12-17T15:16:21Z"
+    },
+    {
+      "name": "Team-Talk",
+      "description": "",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/JENNAH-IMAD/Team-Talk",
+      "created_at": "2026-03-16T12:15:38Z",
+      "pushed_at": "2026-12-17T15:15:51Z"
     },
     {
       "name": "Application-web-de-gestion-des-demandes-des-equipements",
@@ -130,46 +70,106 @@
       "stars": 0,
       "url": "https://github.com/JENNAH-IMAD/Application-web-de-gestion-des-demandes-des-equipements",
       "created_at": "2024-09-20T09:19:14Z",
-      "pushed_at": "2024-09-20T13:52:29Z"
+      "pushed_at": "2026-12-17T15:14:00Z"
+    },
+    {
+      "name": "Portfolio",
+      "description": "Personal portfolio developed with React, Vite, and Tailwind CSS",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/JENNAH-IMAD/Portfolio",
+      "created_at": "2026-03-16T11:55:12Z",
+      "pushed_at": "2026-12-17T15:13:48Z"
+    },
+    {
+      "name": "todo-cicd-app",
+      "description": "",
+      "language": "PowerShell",
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/JENNAH-IMAD/todo-cicd-app",
+      "created_at": "2025-11-26T12:51:07Z",
+      "pushed_at": "2026-12-17T15:13:36Z"
+    },
+    {
+      "name": "Serveur-Web-Linux-Monitoring",
+      "description": "",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/JENNAH-IMAD/Serveur-Web-Linux-Monitoring",
+      "created_at": "2025-11-19T12:04:20Z",
+      "pushed_at": "2026-12-17T15:13:22Z"
+    },
+    {
+      "name": "react-devops-project",
+      "description": "",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/JENNAH-IMAD/react-devops-project",
+      "created_at": "2025-11-19T08:27:46Z",
+      "pushed_at": "2026-12-17T15:13:14Z"
+    },
+    {
+      "name": "Meeting-Planner",
+      "description": "",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/JENNAH-IMAD/Meeting-Planner",
+      "created_at": "2026-03-02T23:02:13Z",
+      "pushed_at": "2026-12-17T15:11:26Z"
+    },
+    {
+      "name": "kechmara",
+      "description": "",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "url": "https://github.com/JENNAH-IMAD/kechmara",
+      "created_at": "2026-03-01T15:51:59Z",
+      "pushed_at": "2026-12-17T15:09:48Z"
     }
   ],
   "recent_commits": [
     {
       "repo": "Note-App",
-      "sha": "de90060",
-      "message": "Animer le voyant de capture et affiner la transcription multilingue en 1.2.1",
-      "date": "2026-12-16T02:12:25Z"
+      "sha": "44314f5",
+      "message": "Merge pull request #1 from JENNAH-IMAD/docs/readme-refonte",
+      "date": "2026-12-17T15:40:21Z"
     },
     {
-      "repo": "Note-App",
-      "sha": "79b9c30",
-      "message": "Supprimer d\u00e9finitivement une note de la corbeille et de SQLite",
-      "date": "2026-12-16T02:04:27Z"
+      "repo": "Insect-detector",
+      "sha": "41ef2ca",
+      "message": "Merge pull request #1 from JENNAH-IMAD/docs/readme-refonte",
+      "date": "2026-12-17T15:39:51Z"
     },
     {
-      "repo": "Note-App",
-      "sha": "0c751b4",
-      "message": "S\u00e9parer les voix en direct, ajouter Mix Maroc et simplifier Mes notes",
-      "date": "2026-12-16T01:48:34Z"
+      "repo": "AuthentificationAPP",
+      "sha": "a2ad8d2",
+      "message": "Merge pull request #1 from JENNAH-IMAD/docs/readme-refonte",
+      "date": "2026-12-17T15:16:21Z"
     },
     {
-      "repo": "Note-App",
-      "sha": "c337ca9",
-      "message": "Unifier Mini Studio, les menus et la confirmation de capture en 1.2.1",
-      "date": "2026-12-16T01:30:53Z"
+      "repo": "Team-Talk",
+      "sha": "0847ead",
+      "message": "Merge pull request #1 from JENNAH-IMAD/docs/readme-refonte",
+      "date": "2026-12-17T15:15:51Z"
+    },
+    {
+      "repo": "Application-web-de-gestion-des-demandes-des-equipements",
+      "sha": "ab575e4",
+      "message": "Merge pull request #1 from JENNAH-IMAD/docs/readme-refonte",
+      "date": "2026-12-17T15:14:00Z"
     },
     {
       "repo": "Portfolio",
-      "sha": "6f98ff7",
-      "message": "Update resume download filename",
-      "date": "2026-07-17T11:24:55Z"
-    },
-    {
-      "repo": "Portfolio",
-      "sha": "59f7a4a",
-      "message": "Update Resume.pdf with new version",
-      "date": "2026-04-15T09:16:37Z"
+      "sha": "0b9f867",
+      "message": "Merge pull request #2 from JENNAH-IMAD/docs/readme-refonte",
+      "date": "2026-12-17T15:13:48Z"
     }
   ],
-  "updated": "2026-12-17 13:24 UTC"
+  "updated": "2026-12-17 22:13 UTC"
 }
