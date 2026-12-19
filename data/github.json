@@ -1,25 +1,25 @@
 {
   "user": "JENNAH-IMAD",
-  "commits": 282,
-  "prs": 17,
+  "commits": 293,
+  "prs": 18,
   "issues": 0,
   "stars": 0,
   "repos": 12,
   "followers": 0,
   "languages": {
-    "TypeScript": 1047467,
-    "Rust": 982319,
-    "JavaScript": 391966,
+    "Rust": 1051471,
+    "TypeScript": 1048388,
+    "JavaScript": 391884,
     "C#": 388377,
-    "Dart": 206774,
-    "CSS": 167207,
+    "Dart": 216376,
+    "CSS": 166946,
     "Java": 135821,
-    "Python": 59675,
-    "PowerShell": 26036,
-    "Kotlin": 23371,
-    "HTML": 17738,
+    "Python": 59473,
+    "PowerShell": 29190,
+    "Kotlin": 23359,
+    "HTML": 18900,
     "Dockerfile": 5180,
-    "Inno Setup": 1051,
+    "Inno Setup": 1198,
     "Swift": 904,
     "Batchfile": 767,
     "Shell": 463,
@@ -34,7 +34,7 @@
       "stars": 0,
       "url": "https://github.com/JENNAH-IMAD/Note-App",
       "created_at": "2026-12-14T20:25:43Z",
-      "pushed_at": "2026-12-19T00:08:59Z"
+      "pushed_at": "2026-12-19T17:31:19Z"
     },
     {
       "name": "Insect-detector",
@@ -140,27 +140,27 @@
   "recent_commits": [
     {
       "repo": "Note-App",
-      "sha": "c6f4166",
-      "message": "Site : retour des sections du premier site et animations 3D",
-      "date": "2026-12-19T00:08:55Z"
+      "sha": "1bb924e",
+      "message": "Fusion de la PR #9 : README refait pour NoteAI",
+      "date": "2026-12-19T17:31:11Z"
     },
     {
       "repo": "Note-App",
-      "sha": "3983585",
-      "message": "Bureau au style de l'aper\u00e7u du site : Segoe UI Variable, barre de titre avec recherche cen",
-      "date": "2026-12-19T00:03:01Z"
+      "sha": "88155d2",
+      "message": "README refait : NoteAI, Assistant IA, darija en lettres latines, commandes vocales, site V",
+      "date": "2026-12-19T17:19:48Z"
     },
     {
       "repo": "Note-App",
-      "sha": "acd0cfe",
-      "message": "Ne plus suivre le cache de compilation TypeScript",
-      "date": "2026-12-18T23:33:45Z"
+      "sha": "45fda11",
+      "message": "Logo final NoteAI : ic\u00f4nes du t\u00e9l\u00e9phone tir\u00e9es de l\u2019illustration de r\u00e9f\u00e9rence, trac\u00e9 vecto",
+      "date": "2026-12-19T17:13:24Z"
     },
     {
       "repo": "Note-App",
-      "sha": "e0aeabf",
-      "message": "Design : \u00e9cran vide des t\u00e2ches sur PC, vraies ombres dans les rendus mobiles, site avec mo",
-      "date": "2026-12-18T23:33:34Z"
+      "sha": "134fa55",
+      "message": "Retirer MoulSot : plus lent et moins fid\u00e8le que fihrIA sur la darija m\u00eal\u00e9e de fran\u00e7ais",
+      "date": "2026-12-19T16:43:29Z"
     },
     {
       "repo": "Insect-detector",
@@ -175,5 +175,5 @@
       "date": "2026-12-17T15:16:21Z"
     }
   ],
-  "updated": "2026-12-19 12:28 UTC"
+  "updated": "2026-12-19 21:27 UTC"
 }
