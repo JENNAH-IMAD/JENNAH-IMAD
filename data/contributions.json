@@ -1839,16 +1839,21 @@
     {
       "date": "2026-12-16",
       "count": 22,
-      "level": 3
+      "level": 2
     },
     {
       "date": "2026-12-17",
-      "count": 43,
+      "count": 45,
       "level": 4
     },
     {
       "date": "2026-12-18",
-      "count": 2,
+      "count": 17,
+      "level": 2
+    },
+    {
+      "date": "2026-12-19",
+      "count": 3,
       "level": 1
     }
   ]

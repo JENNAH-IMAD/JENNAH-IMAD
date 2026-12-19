@@ -1,25 +1,29 @@
 {
   "user": "JENNAH-IMAD",
-  "commits": 262,
+  "commits": 281,
   "prs": 17,
   "issues": 0,
   "stars": 0,
   "repos": 12,
   "followers": 0,
   "languages": {
-    "TypeScript": 989994,
-    "Rust": 716868,
+    "TypeScript": 1047467,
+    "Rust": 982319,
+    "JavaScript": 391966,
     "C#": 388377,
-    "JavaScript": 296875,
+    "Dart": 206774,
+    "CSS": 167207,
     "Java": 135821,
-    "CSS": 67616,
-    "Python": 53655,
-    "PowerShell": 19086,
-    "HTML": 7731,
+    "Python": 59675,
+    "PowerShell": 26036,
+    "Kotlin": 23371,
+    "HTML": 17738,
     "Dockerfile": 5180,
-    "Inno Setup": 835,
+    "Inno Setup": 1051,
+    "Swift": 904,
     "Batchfile": 767,
-    "Shell": 463
+    "Shell": 463,
+    "Objective-C": 38
   },
   "repo_list": [
     {
@@ -30,7 +34,7 @@
       "stars": 0,
       "url": "https://github.com/JENNAH-IMAD/Note-App",
       "created_at": "2026-12-14T20:25:43Z",
-      "pushed_at": "2026-12-17T15:40:21Z"
+      "pushed_at": "2026-12-19T00:08:59Z"
     },
     {
       "name": "Insect-detector",
@@ -136,9 +140,27 @@
   "recent_commits": [
     {
       "repo": "Note-App",
-      "sha": "44314f5",
-      "message": "Merge pull request #1 from JENNAH-IMAD/docs/readme-refonte",
-      "date": "2026-12-17T15:40:21Z"
+      "sha": "c6f4166",
+      "message": "Site : retour des sections du premier site et animations 3D",
+      "date": "2026-12-19T00:08:55Z"
+    },
+    {
+      "repo": "Note-App",
+      "sha": "3983585",
+      "message": "Bureau au style de l'aper\u00e7u du site : Segoe UI Variable, barre de titre avec recherche cen",
+      "date": "2026-12-19T00:03:01Z"
+    },
+    {
+      "repo": "Note-App",
+      "sha": "acd0cfe",
+      "message": "Ne plus suivre le cache de compilation TypeScript",
+      "date": "2026-12-18T23:33:45Z"
+    },
+    {
+      "repo": "Note-App",
+      "sha": "e0aeabf",
+      "message": "Design : \u00e9cran vide des t\u00e2ches sur PC, vraies ombres dans les rendus mobiles, site avec mo",
+      "date": "2026-12-18T23:33:34Z"
     },
     {
       "repo": "Insect-detector",
@@ -151,25 +173,7 @@
       "sha": "a2ad8d2",
       "message": "Merge pull request #1 from JENNAH-IMAD/docs/readme-refonte",
       "date": "2026-12-17T15:16:21Z"
-    },
-    {
-      "repo": "Team-Talk",
-      "sha": "0847ead",
-      "message": "Merge pull request #1 from JENNAH-IMAD/docs/readme-refonte",
-      "date": "2026-12-17T15:15:51Z"
-    },
-    {
-      "repo": "Application-web-de-gestion-des-demandes-des-equipements",
-      "sha": "ab575e4",
-      "message": "Merge pull request #1 from JENNAH-IMAD/docs/readme-refonte",
-      "date": "2026-12-17T15:14:00Z"
-    },
-    {
-      "repo": "Portfolio",
-      "sha": "0b9f867",
-      "message": "Merge pull request #2 from JENNAH-IMAD/docs/readme-refonte",
-      "date": "2026-12-17T15:13:48Z"
     }
   ],
-  "updated": "2026-12-18 22:08 UTC"
+  "updated": "2026-12-19 05:26 UTC"
 }
