@@ -1,17 +1,17 @@
 {
   "user": "JENNAH-IMAD",
-  "commits": 297,
-  "prs": 18,
+  "commits": 305,
+  "prs": 19,
   "issues": 0,
   "stars": 0,
   "repos": 12,
   "followers": 0,
   "languages": {
-    "Rust": 1051471,
-    "TypeScript": 1048388,
+    "Rust": 1069565,
+    "TypeScript": 1049311,
     "JavaScript": 391884,
     "C#": 388377,
-    "Dart": 216376,
+    "Dart": 220854,
     "CSS": 166946,
     "Java": 135821,
     "Python": 59473,
@@ -34,7 +34,7 @@
       "stars": 0,
       "url": "https://github.com/JENNAH-IMAD/Note-App",
       "created_at": "2026-12-14T20:25:43Z",
-      "pushed_at": "2026-12-19T17:31:19Z"
+      "pushed_at": "2026-12-21T15:10:12Z"
     },
     {
       "name": "Insect-detector",
@@ -140,27 +140,27 @@
   "recent_commits": [
     {
       "repo": "Note-App",
-      "sha": "1bb924e",
-      "message": "Fusion de la PR #9 : README refait pour NoteAI",
-      "date": "2026-12-19T17:31:11Z"
+      "sha": "2970774",
+      "message": "Audit : site corrig\u00e9 sur t\u00e9l\u00e9phone, en-t\u00eates de s\u00e9curit\u00e9, code compact\u00e9 reformat\u00e9, d\u00e9penda",
+      "date": "2026-12-21T15:10:11Z"
     },
     {
       "repo": "Note-App",
-      "sha": "88155d2",
-      "message": "README refait : NoteAI, Assistant IA, darija en lettres latines, commandes vocales, site V",
-      "date": "2026-12-19T17:19:48Z"
+      "sha": "07abd7b",
+      "message": "Menus all\u00e9g\u00e9s : Assistant IA remplace M\u00e9moire IA, Corbeille hors de la barre du t\u00e9l\u00e9phone",
+      "date": "2026-12-21T13:48:47Z"
     },
     {
       "repo": "Note-App",
-      "sha": "45fda11",
-      "message": "Logo final NoteAI : ic\u00f4nes du t\u00e9l\u00e9phone tir\u00e9es de l\u2019illustration de r\u00e9f\u00e9rence, trac\u00e9 vecto",
-      "date": "2026-12-19T17:13:24Z"
+      "sha": "aa78585",
+      "message": "Voix sur le t\u00e9l\u00e9phone et le site : m\u00eames formes que le PC (Notre AI, wagaf, kamel, msah, s",
+      "date": "2026-12-21T13:23:53Z"
     },
     {
       "repo": "Note-App",
-      "sha": "134fa55",
-      "message": "Retirer MoulSot : plus lent et moins fid\u00e8le que fihrIA sur la darija m\u00eal\u00e9e de fran\u00e7ais",
-      "date": "2026-12-19T16:43:29Z"
+      "sha": "ea783dd",
+      "message": "\u00c9coute vocale : protocole 4, pour que l\u2019\u00e9coute d\u2019une version pr\u00e9c\u00e9dente soit remplac\u00e9e apr",
+      "date": "2026-12-21T12:32:32Z"
     },
     {
       "repo": "Insect-detector",
@@ -175,5 +175,5 @@
       "date": "2026-12-17T15:16:21Z"
     }
   ],
-  "updated": "2026-12-21 05:51 UTC"
+  "updated": "2026-12-21 15:43 UTC"
 }
