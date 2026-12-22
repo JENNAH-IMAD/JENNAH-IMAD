@@ -1,23 +1,23 @@
 {
   "user": "JENNAH-IMAD",
-  "commits": 305,
+  "commits": 314,
   "prs": 19,
   "issues": 0,
   "stars": 0,
   "repos": 12,
   "followers": 0,
   "languages": {
-    "Rust": 1069565,
-    "TypeScript": 1049311,
-    "JavaScript": 391884,
+    "Rust": 1079462,
+    "TypeScript": 1056122,
+    "JavaScript": 414709,
     "C#": 388377,
-    "Dart": 220854,
-    "CSS": 166946,
+    "Dart": 225579,
+    "CSS": 168900,
     "Java": 135821,
     "Python": 59473,
-    "PowerShell": 29190,
+    "PowerShell": 30188,
     "Kotlin": 23359,
-    "HTML": 18900,
+    "HTML": 19500,
     "Dockerfile": 5180,
     "Inno Setup": 1198,
     "Swift": 904,
@@ -34,7 +34,7 @@
       "stars": 0,
       "url": "https://github.com/JENNAH-IMAD/Note-App",
       "created_at": "2026-12-14T20:25:43Z",
-      "pushed_at": "2026-12-21T15:10:12Z"
+      "pushed_at": "2026-12-21T20:44:26Z"
     },
     {
       "name": "Insect-detector",
@@ -140,27 +140,27 @@
   "recent_commits": [
     {
       "repo": "Note-App",
-      "sha": "2970774",
-      "message": "Audit : site corrig\u00e9 sur t\u00e9l\u00e9phone, en-t\u00eates de s\u00e9curit\u00e9, code compact\u00e9 reformat\u00e9, d\u00e9penda",
-      "date": "2026-12-21T15:10:11Z"
+      "sha": "cc4a1db",
+      "message": "T\u00e9l\u00e9chargements : liens directs pour Windows, Android et iPhone",
+      "date": "2026-12-21T20:42:43Z"
     },
     {
       "repo": "Note-App",
-      "sha": "07abd7b",
-      "message": "Menus all\u00e9g\u00e9s : Assistant IA remplace M\u00e9moire IA, Corbeille hors de la barre du t\u00e9l\u00e9phone",
-      "date": "2026-12-21T13:48:47Z"
+      "sha": "65f89e1",
+      "message": "Analyse compl\u00e8te : deux plantages \u00e9vit\u00e9s, CSP du site, script de v\u00e9rification et documenta",
+      "date": "2026-12-21T18:29:46Z"
     },
     {
       "repo": "Note-App",
-      "sha": "aa78585",
-      "message": "Voix sur le t\u00e9l\u00e9phone et le site : m\u00eames formes que le PC (Notre AI, wagaf, kamel, msah, s",
-      "date": "2026-12-21T13:23:53Z"
+      "sha": "8e06020",
+      "message": "Site : l\u2019intro joue au premier toucher sur t\u00e9l\u00e9phone (elle partait muette avant que le nav",
+      "date": "2026-12-21T18:16:19Z"
     },
     {
       "repo": "Note-App",
-      "sha": "ea783dd",
-      "message": "\u00c9coute vocale : protocole 4, pour que l\u2019\u00e9coute d\u2019une version pr\u00e9c\u00e9dente soit remplac\u00e9e apr",
-      "date": "2026-12-21T12:32:32Z"
+      "sha": "58cff13",
+      "message": "Script APK : un avertissement de Flutter n\u2019arr\u00eate plus la compilation sous Windows PowerSh",
+      "date": "2026-12-21T18:04:33Z"
     },
     {
       "repo": "Insect-detector",
@@ -175,5 +175,5 @@
       "date": "2026-12-17T15:16:21Z"
     }
   ],
-  "updated": "2026-12-21 15:43 UTC"
+  "updated": "2026-12-22 00:47 UTC"
 }
