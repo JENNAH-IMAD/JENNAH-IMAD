@@ -632,6 +632,16 @@ def world_tiles(stats: dict, sample: bool) -> None:
 # ---- 8 · projects (picked automatically from your most recently pushed repos) ---------------
 def project_list(stats: dict) -> list[dict]:
     """Newest work first. Notes in profile.json fill in names, descriptions and tags."""
+    synced = DATA / "portfolio.json"
+    if synced.exists():  # mirror the portfolio: same projects, same order, same screenshots
+        out = []
+        for k, p in enumerate(json.loads(synced.read_text(encoding="utf-8"))["projects"]):
+            points = p.get("points", [])
+            result = next((x for x in points[1:] if re.search(r"\d", x)), "")
+            out.append({"slug": f"p{k + 1}", "name": p["name"], "description": points[0] if points else "",
+                        "result": result, "tags": p.get("tags", []), "url": p.get("url") or p.get("preview") or "",
+                        "language": "", "updated": "", "image": p.get("image", "")})
+        return out
     notes = {n["repo"].lower(): n for n in CONFIG["projects"]}
     hidden = {r.lower() for r in CONFIG.get("hide_repos", [])}
     repos = [r for r in stats.get("repo_list", []) if r["name"].lower() not in hidden]
@@ -665,15 +675,20 @@ def projects(items: list[dict], stats: dict) -> None:
 
     def heading(t, theme):
         out = [title(36, 58, "What I’m building", t, 26)]
-        if count:
+        if (DATA / "portfolio.json").exists():
+            out.append(text(36 + 330, 57, "synced with my portfolio · im-fix.vercel.app", t, 13, t["muted"]))
+        elif count:
             out.append(text(36 + 330, 57, f"{count} public repos · newest activity first", t, 13, t["muted"]))
         for i in range(5):
             out.append(sq(FULL - 36 - (5 - i) * 32, 36, 26, t["sq"][i], delay=0.2 + i * 0.12, r=5))
         return "".join(out)
 
     write("building", FULL, 92, "What I’m building", heading)
-    w, h = HALF, 190
     for slot, p in enumerate(items):
+        if p.get("image"):
+            showcase_card(slot, p)
+            continue
+        w, h = HALF, 190
         bits = hashlib.sha1(p["name"].encode()).digest()
 
         def draw(t, theme, p=p, bits=bits):
@@ -695,6 +710,97 @@ def projects(items: list[dict], stats: dict) -> None:
             return "".join(out)
 
         write(f"project-{slot + 1}", w, h, f'{p["name"]}: {p["description"]}', draw)
+
+
+def screen_image(path: Path, w: float, h: float, mode: str) -> str:
+    """The screenshot as an embedded JPEG: 'top' fills from the top, 'fit' shows all of it."""
+    data = base64.b64encode(path.read_bytes()).decode()
+    aspect = "xMidYMin slice" if mode == "top" else "xMidYMid meet"
+    return f'preserveAspectRatio="{aspect}" href="data:image/jpeg;base64,{data}"'
+
+
+def busiest_slice(path: Path, frac: float) -> float:
+    """Where to cut a phone-shaped slice of a wide screenshot: the part with the most detail (0 = left, 1 = right)."""
+    from PIL import ImageFilter, ImageStat
+    with Image.open(path) as im:
+        edges = ImageOps.grayscale(im).filter(ImageFilter.FIND_EDGES)
+    w, h = edges.size
+    cut = max(1, int(w * frac))
+    best, best_pos = -1.0, 0.5
+    for k in range(11):
+        pos = k / 10
+        x = int((w - cut) * pos)
+        score = ImageStat.Stat(edges.crop((x, 0, x + cut, h))).mean[0]
+        if score > best:
+            best, best_pos = score, pos
+    return best_pos
+
+
+def showcase_card(slot: int, p: dict) -> None:
+    """A project from the portfolio: its real screenshot on a desktop window with a phone beside it."""
+    path = DATA / "portfolio" / p["image"]
+    with Image.open(path) as im:
+        iw, ih = im.size
+    portrait = ih > iw
+    w, h = HALF, 450
+    dx, dy, dw, dh = 24, 22, 470, 268
+    pw, ph = 118, 236
+    px, py = w - 24 - pw, dy + 44
+
+    def draw(t, theme):
+        o = [f'<defs><clipPath id="sc"><rect x="{dx}" y="{dy + 24}" width="{dw}" height="{dh - 24}"/></clipPath>'
+             f'<clipPath id="ps"><rect x="{px + 6}" y="{py + 8}" width="{pw - 12}" height="{ph - 16}" rx="14"/></clipPath>'
+             f'<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+             f'<stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>']
+        # desktop window
+        o.append(f'<g class="up" {d(0.2)}>'
+                 f'<rect x="{dx - 1}" y="{dy - 1}" width="{dw + 2}" height="{dh + 2}" rx="11" fill="{t["border"]}"/>'
+                 f'<rect x="{dx}" y="{dy}" width="{dw}" height="{dh}" rx="10" fill="#0d0d0f"/>'
+                 f'<rect x="{dx}" y="{dy}" width="{dw}" height="24" rx="10" fill="{t["panel"]}"/>'
+                 f'<rect x="{dx}" y="{dy + 14}" width="{dw}" height="10" fill="{t["panel"]}"/>'
+                 + "".join(f'<circle cx="{dx + 14 + k * 13}" cy="{dy + 12}" r="4" fill="{c}"/>' for k, c in enumerate((t["sq"][4], t["sq"][3], t["sq"][2])))
+                 + f'<rect x="{dx + dw / 2 - 80}" y="{dy + 6}" width="160" height="12" rx="6" fill="{t["bg"]}"/>'
+                 + text(dx + dw / 2, dy + 16, p["name"][:26], t, 9, t["muted"], anchor="middle")
+                 + f'<g clip-path="url(#sc)"><image x="{dx}" y="{dy + 24}" width="{dw}" height="{dh - 24}" '
+                 + screen_image(path, dw, dh - 24, "fit") + '/>'
+                 + f'<rect class="sh" style="animation-delay:1.6s" x="{dx}" y="{dy}" width="90" height="{dh}" fill="url(#gl)" transform="translate(-300 0)"/></g>'
+                 + '</g>')
+        # phone: the same screen, its left part as a phone would show it, scrolling slowly
+        sw = pw - 12
+        if portrait:
+            img_w, img_h, img_x = sw, sw * ih / iw, px + 6
+        else:
+            img_h = ph - 16
+            img_w = img_h * iw / ih
+            img_x = px + 6 - (img_w - sw) * busiest_slice(path, sw / img_w)
+        o.append(f'<g class="inr" {d(0.8)}>'
+                 f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="20" fill="#0b0b0c" stroke="{t["border"]}" stroke-width="2"/>'
+                 f'<rect x="{px + 6}" y="{py + 8}" width="{sw}" height="{ph - 16}" rx="14" fill="#0d0d0f"/>'
+                 f'<g clip-path="url(#ps)"><g class="{"scr" if portrait and img_h > ph else ""}">'
+                 f'<image x="{img_x:.1f}" y="{py + 8}" width="{img_w:.1f}" height="{img_h:.1f}" '
+                 + screen_image(path, img_w, img_h, "top") + '/></g></g>'
+                 f'<rect x="{px + pw / 2 - 18}" y="{py + 12}" width="36" height="7" rx="3.5" fill="#0b0b0c"/></g>')
+        # text
+        y0 = dy + dh + 40
+        name = p["name"] if len(p["name"]) <= 34 else p["name"][:33] + "…"
+        o.append(f'<g class="sl" {d(0.3)}>' + text(24, y0, f"0{slot + 1}" if slot < 9 else str(slot + 1), t, 12, t["accent"], 700)
+                 + title(56, y0, name, t, 19) + '</g>')
+        lines = wrap(p["description"], 62)[:1] + ([f"↳ {p['result']}"] if p.get("result") else [])
+        for k, line in enumerate(lines[:2]):
+            line = line if len(line) <= 66 else line[:65] + "…"
+            o.append(f'<g class="o" {d(0.5 + k * .1)}>' + text(24, y0 + 26 + k * 20, line, t, 12, t["accent"] if line.startswith("↳") else t["muted"]) + '</g>')
+        x = 24
+        for k, tag in enumerate(p["tags"][:5]):
+            tw = len(tag) * 7.4 + 18
+            if x + tw > w - 60:
+                break
+            o.append(f'<g class="q" {d(0.7 + k * 0.12)}><rect x="{x:.1f}" y="{h - 52}" width="{tw:.1f}" height="24" rx="6" fill="{t["panel"]}"/>'
+                     + text(x + tw / 2, h - 36, tag, t, 11, anchor="middle") + '</g>')
+            x += tw + 8
+        o.append(text(w - 24, h - 34, "↗", t, 16, t["accent"], anchor="end"))
+        return "".join(o)
+
+    write(f"project-{slot + 1}", w, h, f'{p["name"]}: {p["description"]}', draw)
 
 
 # ---- 8a · certifications ----------------------------------------------------------------------------

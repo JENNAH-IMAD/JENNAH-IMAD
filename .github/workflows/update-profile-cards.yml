@@ -37,4 +37,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh profile cards [skip ci]"
-          file_pattern: "cards/*.svg data/contributions.json data/github.json README.md"
+          file_pattern: "cards/*.svg data/contributions.json data/github.json data/portfolio.json data/portfolio/*.jpg README.md"
