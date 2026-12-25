@@ -102,9 +102,67 @@ def fetch_stats(token: str) -> dict:
     }
 
 
+PORTFOLIO = CONFIG.get("portfolio_repo", "")  # "owner/repo" whose projects the README mirrors
+
+
+def sync_portfolio() -> None:
+    """Mirror the projects shown on the portfolio: titles, texts, technologies, links and screenshots.
+
+    Reads src/constants/index.js (PROJECTS_META, PROJECT_IMAGES) and src/locales/en/translation.json
+    from the portfolio repository, so a project added there shows up here on the next run.
+    """
+    if not PORTFOLIO:
+        return
+    from io import BytesIO
+    from PIL import Image
+
+    raw = f"https://raw.githubusercontent.com/{PORTFOLIO}/HEAD/"
+    js = requests.get(raw + "src/constants/index.js", headers=UA, timeout=30)
+    tr = requests.get(raw + "src/locales/en/translation.json", headers=UA, timeout=30)
+    js.raise_for_status()
+    tr.raise_for_status()
+    texts = json.loads(tr.content.decode("utf-8-sig"))["projects"]["items"]
+    images = dict(re.findall(r'(\w+):\s*"(https://[^"]+\.(?:jpe?g|png|webp))"', js.text))
+    meta = js.text[js.text.index("PROJECTS_META"):]
+    meta = meta[:meta.index("];")]
+    out_dir = ROOT / "data" / "portfolio"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*.jpg"):
+        old.unlink()
+    projects = []
+    for i, block in enumerate(re.findall(r"\{(.*?)\}", meta, re.S)):
+        key = re.search(r"image:\s*PROJECT_IMAGES\.(\w+)", block)
+        link = re.search(r'link:\s*"([^"]+)"', block)
+        preview = re.search(r'previewLink:\s*"([^"]+)"', block)
+        tech = re.findall(r'"([^"]+)"', (re.search(r"technologies:\s*\[(.*?)\]", block, re.S) or [None, ""])[1] or "")
+        text = texts[i] if i < len(texts) else {}
+        item = {"name": text.get("title", f"Project {i + 1}"), "points": text.get("description", []),
+                "tags": tech, "url": link.group(1) if link else "", "preview": preview.group(1) if preview else "",
+                "image": ""}
+        if key and key.group(1) in images:
+            try:
+                res = requests.get(images[key.group(1)], headers=UA, timeout=60)
+                res.raise_for_status()
+                img = Image.open(BytesIO(res.content)).convert("RGB")
+                img.thumbnail((900, 900))
+                name = f"project-{i + 1}.jpg"
+                img.save(out_dir / name, quality=72)
+                item["image"] = name
+            except Exception as err:
+                print(f"screenshot {i + 1} unavailable: {err}")
+        projects.append(item)
+    (ROOT / "data" / "portfolio.json").write_text(json.dumps({"source": PORTFOLIO, "projects": projects}, indent=2,
+                                                             ensure_ascii=False), encoding="utf-8")
+    print(f"portfolio: {len(projects)} projects synced from {PORTFOLIO}")
+
+
 def main() -> None:
     data = ROOT / "data"
     data.mkdir(exist_ok=True)
+    try:
+        sync_portfolio()
+    except Exception as err:  # keep the last synced copy
+        print(f"portfolio sync unavailable: {err}")
     try:
         days = fetch_days()
         (data / "contributions.json").write_text(json.dumps({"user": USER, "days": days}, indent=2), encoding="utf-8")

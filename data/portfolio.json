@@ -1,0 +1,136 @@
+{
+  "source": "JENNAH-IMAD/Portfolio",
+  "projects": [
+    {
+      "name": "IT Equipment Management System",
+      "points": [
+        "Full-stack module for managing IT equipment requests with approval workflow",
+        "Reduced processing time by 40% through automation",
+        "Role-based access control for different organizational levels",
+        "Interactive dashboards for real-time tracking"
+      ],
+      "tags": [
+        "Spring Boot",
+        "React.js",
+        "AntDesign",
+        "SQL Server",
+        "JWT"
+      ],
+      "url": "https://github.com/JENNAH-IMAD/Application-web-de-gestion-des-demandes-des-equipements",
+      "preview": "",
+      "image": "project-1.jpg"
+    },
+    {
+      "name": "DevOps Maturity Assessment",
+      "points": [
+        "Web application for evaluating DevOps practices maturity level",
+        "Dynamic questionnaire with conditional branching",
+        "Scoring algorithms across 5 capability dimensions",
+        "Benchmarking against industry standards"
+      ],
+      "tags": [
+        "Spring",
+        "Angular",
+        "Bootstrap",
+        "MySQL",
+        "Chart.js"
+      ],
+      "url": "https://github.com/JENNAH-IMAD/Application-web-de-gestion-des-demandes-des-equipements",
+      "preview": "",
+      "image": "project-2.jpg"
+    },
+    {
+      "name": "Portfolio",
+      "points": [
+        "Interactive modern portfolio showcasing projects and skills",
+        "Responsive design for all device sizes",
+        "Animated elements for enhanced user experience",
+        "Clean and professional layout"
+      ],
+      "tags": [
+        "React.js",
+        "Tailwind CSS",
+        "Motion",
+        "Framer Motion"
+      ],
+      "url": "https://github.com/JENNAH-IMAD/Portfolio",
+      "preview": "https://jennah-imad.github.io/Portfolio/",
+      "image": "project-3.jpg"
+    },
+    {
+      "name": "Insect Detection App",
+      "points": [
+        "CNN-based application for insect classification with 95% accuracy",
+        "Android mobile interface for easy field use",
+        "Image preprocessing pipeline for better detection",
+        "Support for 15+ common insect species"
+      ],
+      "tags": [
+        "Flutter",
+        "Python",
+        "TensorFlow",
+        "CNN"
+      ],
+      "url": "https://github.com/JENNAH-IMAD/Insect-detector",
+      "preview": "",
+      "image": "project-4.jpg"
+    },
+    {
+      "name": "Meeting Planner - Meeting Space Management",
+      "points": [
+        "Single dashboard to browse available rooms",
+        "Create reservations with real-time conflict detection",
+        "Interactive calendar view for all upcoming meetings",
+        "Admin controls for rooms and users with polished dark and light modes"
+      ],
+      "tags": [
+        "Spring",
+        "React.js",
+        "AntDesign",
+        "MySQL",
+        "JWT"
+      ],
+      "url": "https://github.com/JENNAH-IMAD/Meeting-Planner",
+      "preview": "https://meeting-planner-ten.vercel.app/",
+      "image": "project-5.jpg"
+    },
+    {
+      "name": "Kechmara Online Boutique",
+      "points": [
+        "Online boutique brand website for Kechmara",
+        "Showcases products and collections with clear sections",
+        "Modern, responsive layout optimized for all screens",
+        "Smooth animations and fast deployment on Vercel"
+      ],
+      "tags": [
+        "React.js",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Vercel"
+      ],
+      "url": "https://github.com/JENNAH-IMAD/kechmara",
+      "preview": "https://kechmara.vercel.app/",
+      "image": "project-6.jpg"
+    },
+    {
+      "name": "TeamTalk - Enterprise Communication Platform",
+      "points": [
+        "Full-stack platform that centralizes team communication",
+        "Instant messaging, audio/video calls, and file sharing",
+        "Team and member management in one place",
+        "Deployed with the frontend on Vercel and the backend on Render for reliable production delivery"
+      ],
+      "tags": [
+        "ASP.NET Core",
+        "React.js",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "Vercel",
+        "Render"
+      ],
+      "url": "https://github.com/JENNAH-IMAD/Team-Talk",
+      "preview": "https://teamt.vercel.app",
+      "image": "project-7.jpg"
+    }
+  ]
+}
