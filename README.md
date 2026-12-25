@@ -10,10 +10,6 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/ai-dark.svg"><img src="./cards/ai-light.svg" width="100%" alt="AI in my work"></picture>
 
-<a href="https://www.linkedin.com/in/imad-jennah/details/certifications/"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/certifications-dark.svg"><img src="./cards/certifications-light.svg" width="100%" alt="Certifications from Anthropic and OpenAI"></picture></a>
-
-<sub>Verify: <a href="https://oaiacademy.credential.net/da9619b2-7316-4524-bec7-a2b847498b33">AI Leadership</a> · <a href="https://oaiacademy.credential.net/b8d89d33-bfca-4ec3-a280-7c375a080ed0">AI Foundations</a> · <a href="https://academy.claude.com/verify/a5bd9e500cfa1416060528dfd5709c28">AI Fluency for builders</a> · <a href="https://academy.claude.com/verify/ed0483f1de6a0e8bf134165e9dd85c92">AI capabilities and limitations</a> · <a href="https://academy.claude.com/verify/bbc0f2e7c109012b147778c9eb08521d">AI Fluency: Framework and foundations</a></sub>
-
 <a href="https://github.com/JENNAH-IMAD?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/commits-dark.svg"><img src="./cards/commits-light.svg" width="100%" alt="Latest commits"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/stack-dark.svg"><img src="./cards/stack-light.svg" width="100%" alt="Stack: React, Angular, Next.js, TypeScript, Tailwind, Spring Boot, ASP.NET, Node.js, FastAPI, Python, Rust, PostgreSQL, MySQL, SQL Server, Docker, Actions, Linux, Git"></picture>
