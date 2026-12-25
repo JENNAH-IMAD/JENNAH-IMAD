@@ -88,6 +88,11 @@ CSS = f"""
 @keyframes caret{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
 @keyframes type{{0%{{transform:scaleX(1)}}12%,86%{{transform:scaleX(0)}}92%,100%{{transform:scaleX(1)}}}}
 @keyframes wave{{0%,100%{{transform:none}}50%{{transform:translateY(-5px)}}}}
+@keyframes eq{{0%,100%{{transform:scaleY(.25)}}50%{{transform:scaleY(1)}}}}
+@keyframes up{{0%{{opacity:0;transform:translateY(40px)}}6%,100%{{opacity:1;transform:none}}}}
+@keyframes inr{{0%{{opacity:0;transform:translateX(60px)}}8%,100%{{opacity:1;transform:none}}}}
+@keyframes scroll{{0%,20%{{transform:none}}45%,70%{{transform:translateY(-32px)}}95%,100%{{transform:none}}}}
+@keyframes cur{{0%{{transform:translate(0,0)}}25%{{transform:translate(140px,60px)}}50%{{transform:translate(260px,20px)}}75%{{transform:translate(90px,150px)}}100%{{transform:translate(0,0)}}}}
 @keyframes halo{{0%{{opacity:.8;transform:scale(1)}}100%{{opacity:0;transform:scale(1.6)}}}}
 .q{{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop {CYCLE}s cubic-bezier(.2,.8,.2,1) infinite both}}
 .o{{opacity:0;animation:fadec {CYCLE}s ease-out infinite both}}
@@ -109,9 +114,14 @@ CSS = f"""
 .ty{{transform-box:fill-box;transform-origin:right;animation:type {CYCLE}s steps(18) infinite both}}
 .wv{{transform-box:fill-box;animation:wave 2.4s ease-in-out infinite}}
 .ha{{transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}}
-@media (prefers-reduced-motion: reduce){{.q,.o,.dr,.fl,.sl,.br,.code-turn,.ti,.ai,.n,.ro,.live,.na,.wv{{animation:none!important;opacity:1!important;transform:none!important}}.sh,.rg,.cu,.nb,.ty,.ha{{display:none}}.cf{{opacity:1!important}}.ca{{animation:none}}}}
+.eq{{transform-box:fill-box;transform-origin:center;animation:eq 1.1s ease-in-out infinite}}
+.up{{opacity:0;transform-box:fill-box;animation:up 1s cubic-bezier(.2,.8,.2,1) both}}
+.inr{{opacity:0;transform-box:fill-box;animation:inr 1.2s cubic-bezier(.2,.8,.2,1) both}}
+.scr{{animation:scroll 9s ease-in-out infinite}}
+.cur{{animation:cur 8s ease-in-out infinite}}
+@media (prefers-reduced-motion: reduce){{.q,.o,.dr,.fl,.sl,.br,.code-turn,.ti,.ai,.n,.ro,.live,.na,.wv{{animation:none!important;opacity:1!important;transform:none!important}}.up,.inr,.eq,.scr,.cur{{animation:none!important;opacity:1!important;transform:none!important}}.sh,.rg,.cu,.nb,.ty,.ha{{display:none}}.cf{{opacity:1!important}}.ca{{animation:none}}}}
 """
-STATIC_CSS = ".q,.o,.dr,.fl,.sl,.br,.code-turn,.ti,.ai,.n,.ro,.live,.na,.wv,.ca{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg,.cu,.nb,.ty,.ha{display:none}.cf{opacity:1!important}"
+STATIC_CSS = ".q,.o,.dr,.fl,.sl,.br,.code-turn,.ti,.ai,.n,.ro,.live,.na,.wv,.ca,.up,.inr,.eq,.scr,.cur{animation:none!important;opacity:1!important;transform:none!important}.sh,.rg,.cu,.nb,.ty,.ha{display:none}.cf{opacity:1!important}"
 
 
 def d(seconds: float) -> str:
@@ -626,7 +636,8 @@ def project_list(stats: dict) -> list[dict]:
     hidden = {r.lower() for r in CONFIG.get("hide_repos", [])}
     repos = [r for r in stats.get("repo_list", []) if r["name"].lower() not in hidden]
     if not repos:  # no fetched data yet: the projects from profile.json
-        return [{**n, "url": f"https://github.com/{CONFIG['username']}/{n['repo']}", "language": "", "updated": ""}
+        return [{**n, "url": f"https://github.com/{CONFIG['username']}/{n['repo']}", "language": "", "updated": "",
+                 "shots": n.get("shots"), "scene": n.get("scene")}
                 for n in CONFIG["projects"]][:4]
     out = []
     for r in repos[:CONFIG.get("project_count", 4)]:
@@ -635,7 +646,8 @@ def project_list(stats: dict) -> list[dict]:
         out.append({"slug": re.sub(r"[^a-z0-9]+", "-", r["name"].lower()).strip("-"),
                     "name": note.get("name") or r["name"].replace("-", " "),
                     "description": note.get("description") or r["description"] or "",
-                    "tags": tags, "url": r["url"], "language": r["language"], "updated": r["pushed_at"][:10]})
+                    "tags": tags, "url": r["url"], "language": r["language"], "updated": r["pushed_at"][:10],
+                    "shots": note.get("shots"), "scene": note.get("scene")})
     return out
 
 
@@ -662,29 +674,211 @@ def projects(items: list[dict], stats: dict) -> None:
         return "".join(out)
 
     write("building", FULL, 92, "What I’m building", heading)
-    w, h = HALF, 190
+    w, h = FULL, 400
     for slot, p in enumerate(items):
-        bits = hashlib.sha1(p["name"].encode()).digest()
-
-        def draw(t, theme, p=p, bits=bits):
-            name = p["name"] if len(p["name"]) <= 30 else p["name"][:29] + "…"
-            out = [f'<g class="sl" {d(0.2)}>' + title(32, 52, name, t, 22) + '</g>']
-            desc = wrap(p["description"], 52)[:2] or [f"Updated {p['updated']}" if p["updated"] else ""]
-            for k, line in enumerate(desc):
-                out.append(f'<g class="o" {d(0.4 + k * .1)}>' + text(32, 84 + k * 20, line, t, 13, t["muted"]) + '</g>')
-            x = 32
-            for k, tag in enumerate(p["tags"][:3]):
+        def draw(t, theme, p=p, slot=slot):
+            name = p["name"] if len(p["name"]) <= 26 else p["name"][:25] + "…"
+            out = [f'<g class="sl" {d(0.2)}>' + text(36, 52, f"0{slot + 1}", t, 13, t["accent"], 700)
+                   + title(36, 90, name, t, 28) + '</g>']
+            for k, line in enumerate(wrap(p["description"], 40)[:4] or [f"Updated {p['updated']}"]):
+                out.append(f'<g class="o" {d(0.4 + k * .1)}>' + text(36, 132 + k * 22, line, t, 14, t["muted"]) + '</g>')
+            x, y = 36, 250
+            for k, tag in enumerate(p["tags"][:4]):
                 tw = len(tag) * 8 + 24
-                out.append(f'<g class="q" {d(0.6 + k * 0.15)}><rect x="{x}" y="132" width="{tw}" height="28" rx="6" fill="{t["panel"]}"/>'
-                           + text(x + tw / 2, 151, tag, t, 12, anchor="middle") + '</g>')
+                if x + tw > 470:
+                    x, y = 36, y + 38
+                out.append(f'<g class="q" {d(0.6 + k * 0.15)}><rect x="{x}" y="{y}" width="{tw}" height="28" rx="6" fill="{t["panel"]}"/>'
+                           + text(x + tw / 2, y + 19, tag, t, 12, anchor="middle") + '</g>')
                 x += tw + 10
-            for k in range(9):
-                r, c = divmod(k, 3)
-                out.append(sq(w - 112 + c * 25, 28 + r * 25, 21, t["sq"][1 + bits[k] % 4], delay=0.2 + k * 0.08, r=4))
-            out.append(text(w - 32, h - 22, "↗", t, 16, t["accent"], anchor="end"))
+            meta = " · ".join(v for v in (p.get("language"), f"updated {p['updated']}" if p.get("updated") else "") if v)
+            out.append(text(36, h - 32, meta, t, 12, t["muted"]))
+            out.append(text(470, h - 32, "View repo ↗", t, 13, t["accent"], 700, "end"))
+            out.append(devices(p, t, theme, 520, 34))
             return "".join(out)
 
         write(f"project-{slot + 1}", w, h, f'{p["name"]}: {p["description"]}', draw)
+
+
+# ---- device mockups: a desktop window and a phone beside it, per application ---------------------
+SHOTS = DATA / "shots"
+
+
+def scene_kind(p: dict) -> str:
+    if p.get("scene"):
+        return p["scene"]
+    words = " ".join([p["name"], p["description"], *p["tags"]]).lower()
+    for kind, keys in (("notes", ("note", "meeting studio", "whisper", "transcri")), ("chat", ("chat", "talk", "realtime")),
+                       ("calendar", ("booking", "planner", "room", "calendar")), ("requests", ("request", "equipment", "approval")),
+                       ("convert", ("pdf", "ocr", "invoice", "statement")), ("portfolio", ("portfolio", "personal"))):
+        if any(k in words for k in keys):
+            return kind
+    return "dashboard"
+
+
+def embedded(path: Path, x, y, w, h, clip: str | None = None) -> str:
+    data = base64.b64encode(path.read_bytes()).decode()
+    clip_attr = f'clip-path="url(#{clip})" ' if clip else ""
+    return (f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMin slice" {clip_attr}'
+            f'href="data:image/jpeg;base64,{data}"/>')
+
+
+def ui(kind: str, t: dict, x: float, y: float, w: float, h: float, phone: bool) -> str:
+    """A small animated sketch of the application's main screen."""
+    a, m, pn, tx = t["accent"], t["muted"], t["panel"], t["text"]
+    o = []
+    bar = lambda bx, by, bw, bh=8, fill=None, extra="": f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh}" rx="{min(4, bh / 2)}" fill="{fill or pn}" {extra}/>'
+    side = 0 if phone else w * .24
+    if side:
+        o.append(f'<rect x="{x}" y="{y}" width="{side:.1f}" height="{h}" fill="{pn}" opacity=".55"/>')
+        for k in range(6):
+            o.append(bar(x + 12, y + 22 + k * 24, side * (.5 + (k % 3) * .12), 7, m if k else a, 'opacity=".55"' if k else ""))
+    cx, cw = x + side + (10 if phone else 18), w - side - (20 if phone else 36)
+    o.append(bar(cx, y + 14, cw * .45, 12, tx, 'opacity=".9"'))
+    top = y + 40
+    if kind == "notes":
+        o.append(f'<rect class="up" x="{cx}" y="{top}" width="{cw:.1f}" height="{64 if phone else 76}" rx="10" fill="{pn}"/>')
+        o.append(f'<circle class="ha" cx="{cx + 22}" cy="{top + 24}" r="7" fill="{a}"/><circle cx="{cx + 22}" cy="{top + 24}" r="6" fill="{a}"/>')
+        o.append(bar(cx + 38, top + 20, cw * .3, 8, tx, 'opacity=".8"'))
+        n = 14 if phone else 30
+        for k in range(n):
+            bh = 8 + (k * 37 % 19)
+            o.append(f'<rect class="eq" style="animation-delay:{(k % 7) * .13:.2f}s" x="{cx + 14 + k * (cw - 28) / n:.1f}" y="{top + 48 - bh / 2:.1f}" '
+                     f'width="{max(2, (cw - 28) / n - 3):.1f}" height="{bh}" rx="1.5" fill="{a}"/>')
+        for k in range(3 if phone else 4):
+            yy = top + (78 if phone else 92) + k * 30
+            o.append(f'<g class="q" {d(0.8 + k * .25)}>' + bar(cx, yy, cw, 22, pn) + bar(cx + 10, yy + 8, cw * (.4 + .1 * k), 6, m) + '</g>')
+    elif kind == "chat":
+        for k in range(5 if phone else 6):
+            mine = k % 2
+            bw = cw * (.55 if phone else .45) * (.7 + .1 * (k % 3))
+            bx = cx + cw - bw if mine else cx
+            yy = top + k * (34 if phone else 30)
+            o.append(f'<g class="q" {d(0.4 + k * .5)}><rect x="{bx:.1f}" y="{yy}" width="{bw:.1f}" height="22" rx="10" fill="{a if mine else pn}"/>'
+                     + bar(bx + 10, yy + 8, bw * .6, 6, "#fff" if mine else m, 'opacity=".7"') + '</g>')
+        yy = y + h - 30
+        o.append(bar(cx, yy, cw, 20, pn))
+        for k in range(3):
+            o.append(f'<circle class="live" style="animation-delay:{k * .2:.1f}s" cx="{cx + 16 + k * 10}" cy="{yy + 10}" r="3" fill="{m}"/>')
+    elif kind == "calendar":
+        cols, rows = (3, 5) if phone else (5, 6)
+        gw, gh = cw / cols, (h - 60) / rows
+        for r in range(rows):
+            for c in range(cols):
+                o.append(f'<rect x="{cx + c * gw + 2:.1f}" y="{top + r * gh + 2:.1f}" width="{gw - 4:.1f}" height="{gh - 4:.1f}" rx="4" fill="{pn}" opacity=".6"/>')
+        for k, (c, r, span) in enumerate([(0, 1, 2), (1, 0, 1), (2, 2, 2), (1, 3, 1), (3, 1, 2), (4, 3, 2), (0, 4, 1)]):
+            if c < cols and r + span <= rows:
+                o.append(f'<rect class="dr" {d(0.4 + k * .3)} x="{cx + c * gw + 4:.1f}" y="{top + r * gh + 4:.1f}" width="{gw - 8:.1f}" '
+                         f'height="{span * gh - 8:.1f}" rx="5" fill="{t["sq"][2 + k % 3]}"/>')
+    elif kind == "requests":
+        for k in range(5 if phone else 6):
+            yy = top + k * (36 if phone else 32)
+            o.append(f'<g class="sl" {d(0.3 + k * .2)}>' + bar(cx, yy, cw, 24, pn) + bar(cx + 10, yy + 9, cw * .35, 6, m) + '</g>')
+            chip_x = cx + cw - 64
+            o.append(f'<g class="na" {d(1 + k * .4)}><rect x="{chip_x}" y="{yy + 5}" width="54" height="14" rx="7" fill="{t["sq"][1]}"/></g>'
+                     f'<g class="nb" {d(1 + k * .4)}><rect x="{chip_x}" y="{yy + 5}" width="54" height="14" rx="7" fill="{a}"/></g>')
+    elif kind == "convert":
+        pw = cw * (.4 if phone else .36)
+        o.append(f'<rect class="up" x="{cx}" y="{top}" width="{pw:.1f}" height="{h - 60}" rx="6" fill="#fff" opacity=".92"/>')
+        for k in range(8):
+            o.append(bar(cx + 8, top + 12 + k * 16, pw * (.5 + (k * 13 % 5) / 10) - 16, 5, "#9aa0a6"))
+        o.append(f'<text class="n" x="{cx + pw + (8 if phone else 18):.1f}" y="{top + (h - 60) / 2:.1f}" font-size="{14 if phone else 20}" fill="{a}">&#8594;</text>')
+        gx = cx + pw + (22 if phone else 44)
+        gc, gr = (3, 8) if phone else (4, 9)
+        gw2 = (cx + cw - gx) / gc
+        for r in range(gr):
+            for c in range(gc):
+                o.append(sq(gx + c * gw2, top + r * 15, min(gw2 - 4, 12) if phone else gw2 - 4, t["sq"][1 + (r + c) % 3], delay=0.6 + (r * gc + c) * .05, r=2)
+                         if not phone else f'<rect class="q" {d(0.6 + (r * gc + c) * .05)} x="{gx + c * gw2:.1f}" y="{top + r * 15}" width="{gw2 - 4:.1f}" height="11" rx="2" fill="{t["sq"][1 + (r + c) % 3]}"/>')
+    elif kind == "portfolio":
+        o.append(bar(cx, top, cw * .7, 18, tx, 'class="sl"'))
+        o.append(bar(cx, top + 26, cw * .5, 8, m))
+        cols = 2 if phone else 3
+        tw2 = (cw - (cols - 1) * 8) / cols
+        for k in range(cols * 2):
+            r, c = divmod(k, cols)
+            o.append(f'<rect class="q" {d(0.5 + k * .2)} x="{cx + c * (tw2 + 8):.1f}" y="{top + 48 + r * 66}" width="{tw2:.1f}" height="58" rx="8" fill="{t["sq"][1 + k % 4]}"/>')
+    else:
+        for k in range(3):
+            kw = (cw - 16) / 3
+            o.append(f'<g class="q" {d(0.3 + k * .2)}>' + bar(cx + k * (kw + 8), top, kw, 40, pn) + bar(cx + k * (kw + 8) + 8, top + 12, kw * .4, 10, a) + '</g>')
+        n = 8 if phone else 14
+        for k in range(n):
+            bh = 20 + (k * 29 % 60)
+            o.append(f'<g class="dr" {d(0.6 + k * .08)}>' + bar(cx + k * cw / n, top + 140 - bh, cw / n - 5, bh, t["sq"][2 + k % 3]) + '</g>')
+    if not phone:
+        o.append(f'<g class="cur"><path transform="translate({x + w * .4:.0f} {y + h * .35:.0f})" d="M0 0v16l4-4 3 7 3-1-3-7h6z" fill="{tx}" stroke="{t["bg"]}" stroke-width="1"/></g>')
+    return "".join(o)
+
+
+def devices(p: dict, t: dict, theme: str, x0: float, y0: float) -> str:
+    """Desktop window with the phone beside it, like a product shot. Real screenshots win when present."""
+    slug = p.get("shots")
+    desk_img = SHOTS / f"{slug}-desktop.jpg" if slug else None
+    phone_img = SHOTS / f"{slug}-mobile.jpg" if slug else None
+    kind = scene_kind(p)
+    dw, dh = 600, 330
+    pw, ph = 160, 300
+    px, py = x0 + dw - 130, y0 + 30
+    screen = "#0f1012" if (theme == "dark" or desk_img) else "#ffffff"
+    st = dict(t)
+    if screen == "#ffffff":
+        st = {**t, "panel": t["sq"][0]}
+    o = [f'<defs><clipPath id="dsk"><rect x="{x0}" y="{y0 + 30}" width="{dw}" height="{dh - 30}" rx="0"/></clipPath>'
+         f'<clipPath id="phn"><rect x="{px + 8}" y="{py + 10}" width="{pw - 16}" height="{ph - 20}" rx="18"/></clipPath></defs>']
+    # desktop window
+    o.append(f'<g class="up" {d(0.3)}>'
+             f'<rect x="{x0 - 1}" y="{y0 - 1}" width="{dw + 2}" height="{dh + 2}" rx="13" fill="{t["border"]}"/>'
+             f'<rect x="{x0}" y="{y0}" width="{dw}" height="{dh}" rx="12" fill="{screen}"/>'
+             f'<rect x="{x0}" y="{y0}" width="{dw}" height="30" rx="12" fill="{t["panel"]}"/>'
+             f'<rect x="{x0}" y="{y0 + 18}" width="{dw}" height="12" fill="{t["panel"]}"/>'
+             + "".join(f'<circle cx="{x0 + 18 + k * 16}" cy="{y0 + 15}" r="5" fill="{c}"/>' for k, c in enumerate((t["sq"][3], t["sq"][2], t["sq"][1])))
+             + f'<rect x="{x0 + dw / 2 - 90}" y="{y0 + 8}" width="180" height="14" rx="7" fill="{t["bg"]}"/>'
+             + text(x0 + dw / 2, y0 + 19, p["name"][:22], t, 10, t["muted"], anchor="middle"))
+    if desk_img and desk_img.exists():
+        o.append(embedded(desk_img, x0, y0 + 30, dw, dh - 30, "dsk"))
+    else:
+        o.append(f'<g clip-path="url(#dsk)">{ui(kind, {**st, "bg": screen}, x0, y0 + 30, dw, dh - 30, False)}</g>')
+    o.append('</g>')
+    # phone
+    o.append(f'<g class="inr" {d(0.9)}>'
+             f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="26" fill="#0b0b0c" stroke="{t["border"]}" stroke-width="2"/>'
+             f'<rect x="{px + 8}" y="{py + 10}" width="{pw - 16}" height="{ph - 20}" rx="18" fill="{screen}"/>')
+    if phone_img and phone_img.exists():
+        o.append(f'<g clip-path="url(#phn)"><g class="scr">{embedded(phone_img, px + 8, py + 10, pw - 16, (pw - 16) * 492 / 228)}</g></g>')
+    else:
+        o.append(f'<g clip-path="url(#phn)">{ui(kind, {**st, "bg": screen}, px + 8, py + 22, pw - 16, ph - 34, True)}</g>')
+    o.append(f'<rect x="{px + pw / 2 - 22}" y="{py + 14}" width="44" height="8" rx="4" fill="#0b0b0c"/></g>')
+    return "".join(o)
+
+
+# ---- 8a · certifications ----------------------------------------------------------------------------
+def certifications_card() -> None:
+    certs = CONFIG.get("certifications", [])
+    if not certs:
+        return
+    w, h = FULL, 118 + len(certs) * 46
+
+    def draw(t, theme):
+        out = [title(36, 52, "Certifications", t),
+               text(w - 36, 52, f"{len(certs)} verified credentials", t, 13, t["muted"], anchor="end")]
+        for i, c in enumerate(certs):
+            y = 100 + i * 46
+            mark = "".join(sq(36 + (k % 2) * 10, y - 18 + (k // 2) * 10, 8, t["sq"][[4, 3, 2, 3][(k + i) % 4]], delay=0.2 + i * .2 + k * .05, r=1.5)
+                           for k in range(4))
+            out.append(mark + f'<g class="sl" {d(0.3 + i * .2)}>'
+                       + text(70, y, c["name"], t, 16, weight=700)
+                       + text(70 + len(c["name"]) * 9.6 + 14, y, c["issuer"], t, 13, t["accent"], 700)
+                       + text(w - 150, y, c["date"], t, 13, t["muted"], anchor="end")
+                       + f'<rect x="{w - 132}" y="{y - 17}" width="96" height="24" rx="12" fill="{t["panel"]}"/>'
+                       + text(w - 84, y - 1, "✓ verified", t, 12, t["accent"], 700, "middle") + '</g>')
+        out.append(f'<g clip-path="url(#cc)"><rect class="sh" style="animation-delay:2.5s" x="0" y="0" width="140" height="{h}" '
+                   f'fill="url(#cg)" transform="translate(-300 0)"/></g>'
+                   f'<defs><clipPath id="cc"><rect width="{w}" height="{h}" rx="14"/></clipPath><linearGradient id="cg" x1="0" x2="1">'
+                   f'<stop offset="0" stop-color="{t["accent"]}" stop-opacity="0"/><stop offset=".5" stop-color="{t["accent"]}" stop-opacity=".08"/>'
+                   f'<stop offset="1" stop-color="{t["accent"]}" stop-opacity="0"/></linearGradient></defs>')
+        return "".join(out)
+
+    write("certifications", w, h, "Certifications: " + "; ".join(f'{c["name"]} ({c["issuer"]}, {c["date"]})' for c in certs), draw)
 
 
 # ---- 8b · latest commits ----------------------------------------------------------------------
@@ -829,10 +1023,13 @@ def readme(items: list[dict], has_commits: bool) -> None:
     gh = f"https://github.com/{user}"
     portfolio = next((l["url"] for l in CONFIG["links"] if l["slug"] == "portfolio"), gh)
     worlds = "".join(picture(f"world-{x['file']}", "32%", f"{x['label']}: {x['blurb']}", portfolio) for x in CONFIG["worlds"])
-    rows = []
-    for k in range(0, len(items), 2):
-        rows.append("".join(picture(f"project-{k + j + 1}", "49%", f"{p['name']}: {p['description']}", p["url"])
-                            for j, p in enumerate(items[k:k + 2])))
+    rows = [picture(f"project-{k + 1}", "100%", f"{p['name']}: {p['description']}", p["url"]) for k, p in enumerate(items)]
+    certs = CONFIG.get("certifications", [])
+    cert_block = []
+    if certs:
+        cert_page = CONFIG.get("certifications_page", portfolio)
+        cert_block = [picture("certifications", "100%", "Certifications from Anthropic and OpenAI", cert_page),
+                      "<sub>Verify: " + " · ".join(f'<a href="{escape(c["url"])}">{escape(c["name"])}</a>' for c in certs) + "</sub>"]
     link_w = f"{max(15, 96 // len(CONFIG['links']))}%"
     link_row = "".join(picture(f"link-{l['slug']}", link_w, l["label"], l["url"]) for l in CONFIG["links"])
     parts = [
@@ -842,6 +1039,7 @@ def readme(items: list[dict], has_commits: bool) -> None:
         picture("about", "100%", "git log: about me"),
         *([picture("experience", "100%", "Experience timeline", portfolio)] if CONFIG.get("experience") else []),
         *([picture("ai", "100%", "AI in my work")] if CONFIG.get("ai") else []),
+        *cert_block,
         *([picture("commits", "100%", "Latest commits", f"{gh}?tab=repositories")] if has_commits else []),
         picture("stack", "100%", "Stack: " + ", ".join(n for n, _ in CONFIG["stack"])),
         picture("stats", "49%", "GitHub stats") + picture("languages", "49%", "Languages"),
@@ -869,6 +1067,7 @@ def main() -> None:
     about()
     experience_card()
     ai_card()
+    certifications_card()
     has_commits = commits_card(stats)
     stack()
     stats_card(stats, sample)

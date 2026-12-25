@@ -127,13 +127,14 @@
   "projects": [
     {
       "repo": "Note-App",
-      "name": "Appel Studio",
-      "description": "Windows meeting studio in Rust: capture, Whisper transcription, briefs and tasks.",
+      "name": "NoteAI",
+      "description": "Windows and Android meeting studio: audio and screen capture, Whisper transcription with darija, AI briefs and tasks.",
       "tags": [
         "Rust",
         "Whisper",
-        "SQLite"
-      ]
+        "AI assistant"
+      ],
+      "shots": "noteai"
     },
     {
       "repo": "Meeting-Planner",
@@ -171,6 +172,15 @@
       "tags": [
         "PaddleOCR",
         "Docker"
+      ]
+    },
+    {
+      "repo": "Insect-detector",
+      "name": "Insect Detector",
+      "description": "Computer vision model that classifies insects from photos.",
+      "tags": [
+        "Java",
+        "Computer vision"
       ]
     }
   ],
@@ -220,8 +230,8 @@
       "tag": "OCR"
     },
     {
-      "name": "Appel Studio",
-      "what": "Rust app for meetings: Whisper transcription with darija, briefs and tasks.",
+      "name": "NoteAI",
+      "what": "Meeting studio: Whisper transcription with darija, AI assistant, briefs and tasks.",
       "tag": "Speech"
     },
     {
@@ -257,5 +267,38 @@
       "what": "Facture-AI and Convert PDF · LLM, FastAPI"
     }
   ],
-  "education": "Engineering degree in computer science and networks, MIAGE · EMSI Casablanca"
+  "education": "Engineering degree in computer science and networks, MIAGE · EMSI Casablanca",
+  "certifications": [
+    {
+      "name": "AI Leadership",
+      "issuer": "OpenAI",
+      "date": "Dec 2026",
+      "url": "https://oaiacademy.credential.net/da9619b2-7316-4524-bec7-a2b847498b33"
+    },
+    {
+      "name": "AI Foundations",
+      "issuer": "OpenAI",
+      "date": "Dec 2026",
+      "url": "https://oaiacademy.credential.net/b8d89d33-bfca-4ec3-a280-7c375a080ed0"
+    },
+    {
+      "name": "AI Fluency for builders",
+      "issuer": "Anthropic",
+      "date": "Dec 2026",
+      "url": "https://academy.claude.com/verify/a5bd9e500cfa1416060528dfd5709c28"
+    },
+    {
+      "name": "AI capabilities and limitations",
+      "issuer": "Anthropic",
+      "date": "Dec 2026",
+      "url": "https://academy.claude.com/verify/ed0483f1de6a0e8bf134165e9dd85c92"
+    },
+    {
+      "name": "AI Fluency: Framework and foundations",
+      "issuer": "Anthropic",
+      "date": "Dec 2026",
+      "url": "https://academy.claude.com/verify/bbc0f2e7c109012b147778c9eb08521d"
+    }
+  ],
+  "certifications_page": "https://www.linkedin.com/in/imad-jennah/details/certifications/"
 }

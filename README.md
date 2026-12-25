@@ -10,6 +10,10 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/ai-dark.svg"><img src="./cards/ai-light.svg" width="100%" alt="AI in my work"></picture>
 
+<a href="https://www.linkedin.com/in/imad-jennah/details/certifications/"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/certifications-dark.svg"><img src="./cards/certifications-light.svg" width="100%" alt="Certifications from Anthropic and OpenAI"></picture></a>
+
+<sub>Verify: <a href="https://oaiacademy.credential.net/da9619b2-7316-4524-bec7-a2b847498b33">AI Leadership</a> · <a href="https://oaiacademy.credential.net/b8d89d33-bfca-4ec3-a280-7c375a080ed0">AI Foundations</a> · <a href="https://academy.claude.com/verify/a5bd9e500cfa1416060528dfd5709c28">AI Fluency for builders</a> · <a href="https://academy.claude.com/verify/ed0483f1de6a0e8bf134165e9dd85c92">AI capabilities and limitations</a> · <a href="https://academy.claude.com/verify/bbc0f2e7c109012b147778c9eb08521d">AI Fluency: Framework and foundations</a></sub>
+
 <a href="https://github.com/JENNAH-IMAD?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/commits-dark.svg"><img src="./cards/commits-light.svg" width="100%" alt="Latest commits"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/stack-dark.svg"><img src="./cards/stack-light.svg" width="100%" alt="Stack: React, Angular, Next.js, TypeScript, Tailwind, Spring Boot, ASP.NET, Node.js, FastAPI, Python, Rust, PostgreSQL, MySQL, SQL Server, Docker, Actions, Linux, Git"></picture>
@@ -24,9 +28,13 @@
 
 <a href="https://github.com/JENNAH-IMAD?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/building-dark.svg"><img src="./cards/building-light.svg" width="100%" alt="What I’m building"></picture></a>
 
-<a href="https://github.com/JENNAH-IMAD/Note-App"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-1-dark.svg"><img src="./cards/project-1-light.svg" width="49%" alt="Appel Studio: Windows meeting studio in Rust: capture, Whisper transcription, briefs and tasks."></picture></a><a href="https://github.com/JENNAH-IMAD/Insect-detector"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-2-dark.svg"><img src="./cards/project-2-light.svg" width="49%" alt="Insect detector: "></picture></a>
+<a href="https://github.com/JENNAH-IMAD/Note-App"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-1-dark.svg"><img src="./cards/project-1-light.svg" width="100%" alt="NoteAI: Windows and Android meeting studio: audio and screen capture, Whisper transcription with darija, AI briefs and tasks."></picture></a>
 
-<a href="https://github.com/JENNAH-IMAD/AuthentificationAPP"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-3-dark.svg"><img src="./cards/project-3-light.svg" width="49%" alt="AuthentificationAPP: "></picture></a><a href="https://github.com/JENNAH-IMAD/Team-Talk"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-4-dark.svg"><img src="./cards/project-4-light.svg" width="49%" alt="TeamTalk: Full-stack team communication platform."></picture></a>
+<a href="https://github.com/JENNAH-IMAD/Insect-detector"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-2-dark.svg"><img src="./cards/project-2-light.svg" width="100%" alt="Insect Detector: Computer vision model that classifies insects from photos."></picture></a>
+
+<a href="https://github.com/JENNAH-IMAD/AuthentificationAPP"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-3-dark.svg"><img src="./cards/project-3-light.svg" width="100%" alt="AuthentificationAPP: "></picture></a>
+
+<a href="https://github.com/JENNAH-IMAD/Team-Talk"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/project-4-dark.svg"><img src="./cards/project-4-light.svg" width="100%" alt="TeamTalk: Full-stack team communication platform."></picture></a>
 
 <a href="https://im-fix.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-portfolio-dark.svg"><img src="./cards/link-portfolio-light.svg" width="19%" alt="Portfolio"></picture></a><a href="https://im-fix.vercel.app/Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-cv-dark.svg"><img src="./cards/link-cv-light.svg" width="19%" alt="CV"></picture></a><a href="https://github.com/JENNAH-IMAD?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-github-dark.svg"><img src="./cards/link-github-light.svg" width="19%" alt="GitHub"></picture></a><a href="https://www.linkedin.com/in/imad-jennah/"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-linkedin-dark.svg"><img src="./cards/link-linkedin-light.svg" width="19%" alt="LinkedIn"></picture></a><a href="mailto:imad.jennah.pro@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/link-email-dark.svg"><img src="./cards/link-email-light.svg" width="19%" alt="Email"></picture></a>
 
