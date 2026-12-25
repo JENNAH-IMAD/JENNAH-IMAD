@@ -133,8 +133,7 @@
         "Rust",
         "Whisper",
         "AI assistant"
-      ],
-      "shots": "noteai"
+      ]
     },
     {
       "repo": "Meeting-Planner",
