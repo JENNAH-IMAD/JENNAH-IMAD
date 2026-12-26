@@ -37,7 +37,7 @@
       ],
       "url": "https://github.com/JENNAH-IMAD/Application-web-de-gestion-des-demandes-des-equipements",
       "preview": "",
-      "image": ""
+      "image": "project-2.jpg"
     },
     {
       "name": "Portfolio",
@@ -55,7 +55,7 @@
       ],
       "url": "https://github.com/JENNAH-IMAD/Portfolio",
       "preview": "https://jennah-imad.github.io/Portfolio/",
-      "image": ""
+      "image": "project-3.jpg"
     },
     {
       "name": "Insect Detection App",
@@ -110,7 +110,7 @@
       ],
       "url": "https://github.com/JENNAH-IMAD/kechmara",
       "preview": "https://kechmara.vercel.app/",
-      "image": ""
+      "image": "project-6.jpg"
     },
     {
       "name": "TeamTalk - Enterprise Communication Platform",
@@ -130,7 +130,7 @@
       ],
       "url": "https://github.com/JENNAH-IMAD/Team-Talk",
       "preview": "https://teamt.vercel.app",
-      "image": ""
+      "image": "project-7.jpg"
     }
   ]
 }
